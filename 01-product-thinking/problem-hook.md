@@ -47,8 +47,8 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-As written, it sounds like a slow trend, not a threat. The word "steady" takes the urgency out. A skeptic will say that every streaming service loses some subscribers, so why do we need a new initiative?
+| Is the business risk high-stakes enough to justify a new initiative? | As written, it sounds like a slow trend, not a threat. The word "steady" takes the urgency out. A skeptic will say that every streaming service loses some subscribers, so why do we need a new initiative? |
+
 
 | Is the moment of misery systemic, or just an edge case? | _____ |
 There's a gap here a sharp stakeholder will catch. Decision fatigue affects everyone, but Spotlight is aimed at film lovers. So one of two things is true:
