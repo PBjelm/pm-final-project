@@ -50,14 +50,13 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 | Is the business risk high-stakes enough to justify a new initiative? | As written, it sounds like a slow trend, not a threat. The word "steady" takes the urgency out. A skeptic will say that every streaming service loses some subscribers, so why do we need a new initiative? |
 
 
-| Is the moment of misery systemic, or just an edge case? | _____ |
-There's a gap here a sharp stakeholder will catch. Decision fatigue affects everyone, but Spotlight is aimed at film lovers. So one of two things is true:
+| Is the moment of misery systemic, or just an edge case? | There's a gap here a sharp stakeholder will catch. Decision fatigue affects everyone, but Spotlight is aimed at film lovers. So one of two things is true:
 
 If the problem is universal, why build a niche space to fix it?
-If it only affects film lovers, it might be an edge case.
+If it only affects film lovers, it might be an edge case. |
 
-| Does the value proposition actually remove the obstacle? | _____ |
-This is the weakest part. "A small, human-curated selection with context" will get the reply, "We already have an Editor's Picks row." Every streaming service has one, and none of them has fixed this.
+
+| Does the value proposition actually remove the obstacle? | This is the weakest part. "A small, human-curated selection with context" will get the reply, "We already have an Editor's Picks row." Every streaming service has one, and none of them has fixed this. |
 
 After a second round here are the updated short versions:
 Here are short versions of the longer answers.
