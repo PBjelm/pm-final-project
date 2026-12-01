@@ -19,7 +19,7 @@ If we do nothing for 12 months, the company will be left with the biggest librar
 
 Shorter version for the slide: "In 12 months we'll still own the biggest library and lose the viewers who decide what's worth watching."
 
-# Iterated after customer data was shared
+Iterated after customer data was shared:
 If we do nothing for 12 months, engagement will keep flattening and churn will keep rising (brief). Viewers will keep ending sessions without watching or falling back on familiar titles (UXR-01, 03, 08). The library will keep growing while less of it gets watched: more cost, less return.
 
 ## 3. The moment of misery
@@ -28,7 +28,7 @@ _The specific point where the product fails the user, forcing a manual workaroun
 
 The user is currently forced to leave StreamLine to decide what to watch on StreamLine. On a Friday at 21:00 they're on the sofa scrolling rows that all look the same. Then they pick up their phone and search "best films on StreamLine right now", open Letterboxd or Reddit, and check a friend's list. 25 minutes later they either give up and rewatch something safe, or open a curated competitor where someone has already made the choice for them.
 
-# Iterated after customer data was shared
+Iterated after customer data was shared:
 The emotional core is that they pay for 15,000 titles and still feel like there's nothing to watch. The evening they'd set aside for a good film turns into homework.
 The user is currently forced to scroll recommendations that repeat themselves, then give up without choosing or put on something they've already seen (UXR-01, 02, 03, 08; BUG-1091).
 
@@ -41,7 +41,7 @@ We must solve the steady loss of our most loyal, high-value subscribers to curat
 Punchier version: "We're losing the viewers who care most, because finding a great film on StreamLine takes more effort than watching one."
 
 
-# Iterated after customer data was shared
+Iterated after customer data was shared:
 We must make our catalogue an advantage again by fixing the moment viewers open the app wanting to watch something and leave without choosing.
 
 ## 5. Value proposition
@@ -50,7 +50,7 @@ _Who it's for, the new value, and why it's urgent to launch now._
 
 For film lovers who still pay for StreamLine but no longer trust it to find their next great film, we will offer Spotlight: a small, human-curated selection with context on why each film matters, so choosing takes minutes, not half the evening. Because every month we wait, these viewers build their discovery habit somewhere else, and once that habit moves, the subscription follows.
 
-# Iterated after customer data was shared
+Iterated after customer data was shared:
 For viewers who open StreamLine wanting something good and leave without choosing, Spotlight offers a small, regularly refreshed selection, each title with a clear reason to watch it now, so choosing takes minutes and feels right. It needs to launch now, because every session that ends with nothing played teaches viewers to look elsewhere, at a time when engagement is already flattening.
 
 ## 6. Cold-read self-review
