@@ -35,3 +35,11 @@
 - **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** We believe that a curated Spotlight selection for Casual Browsers will lift play starts by 20% (29% -> 35%) within 8 weeks, while protecting Power User retention and search-to-play.
 
 **Full hypothesis (template form):** Based on Tom's "the quality of my evenings went down" (UXR-04) and the funnel showing only 29% of homepage visitors start playing (with search-to-play down from 41% to 34%), I believe that replacing repeating recommendation rows with a small, regularly refreshed Spotlight selection that gives each title a clear reason to watch now for paying subscribers who set aside evenings to watch with StreamLine (Casual Browsers) will result in more sessions that start playing and lower churn, as measured by a 20% relative increase (29% -> 35%) in the share of visits that start playing. I will protect Power User retention and weekly sessions, and search-to-play (34%), and will make a go/no-go decision after 8 weeks (two full monthly cohorts) with a randomized holdout.
+
+## Success metrics
+
+| Metric | Type | Target | Why it matters |
+| --- | --- | --- | --- |
+| North-star: Month 1 subscriber retention (Casual Browsers) | Lagging outcome | +5 pts vs holdout (baseline 63-68% for full-library cohorts) | Ties the initiative to churn and subscription revenue, the core of the business crisis. |
+| Leading indicator: share of visits that start playing | Leading, behaviour | 29% -> 35% (+20% relative) within 8 weeks | Directly measures whether viewers stop leaving without choosing; moves within days, not months. |
+| Guardrail: Power User retention and weekly sessions, plus search-to-play | Guardrail, product health | No drop: Power Users stay at 4.8x sessions/week; search-to-play stays >= 34% | Ensures curation doesn't hurt the existing base or people who know what they want. |
