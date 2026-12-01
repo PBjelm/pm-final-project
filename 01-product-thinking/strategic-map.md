@@ -1,119 +1,115 @@
-# Strategic Discovery Map — Water-Tracking App
+# Strategic Discovery Map — StreamLine Spotlight (B2C)
 
-**Target user:** busy adults, 25–40, who know they should drink more but forget.
-**Purpose:** brainstorm map for the discovery sprint. ⚡ = strategic tension to debate.
+**Problem hook:** make the catalogue an advantage again by fixing the moment viewers open StreamLine wanting something good and leave without choosing.
+**Target user:** film lovers who still pay for StreamLine but no longer trust it to find their next great film (Friday 21:00 on the sofa).
+**Legend:** ⚡ = strategic tension to debate.
 
 ```mermaid
 mindmap
-  root((Water app for busy adults 25-40))
+  root((StreamLine Spotlight))
     1 Jobs-to-be-done
-      Remind me without breaking flow
-      Know I am on track at a glance
-      Build an automatic habit
-      Feel the benefit - energy and focus
+      Pick a great film fast
+      Trust the pick
+      Feel the evening was well spent
+      Have something to talk about
     2 Friction points
-      Forgetting during focus or meetings
-      Logging costs more than drinking
-      One-size-fits-all goals
-      Notification fatigue
-      Guilt after missed goals
+      Repetitive look-alike rows
+      Leaving app for Letterboxd or Reddit
+      15000 titles and nothing to watch
+      Rewatching the safe option
+      No reason to watch now
     3 Features by effort vs impact
       Do first
-        One-tap widget
-        Smart reminder timing
-        Routine anchors
-        Personalised goal
+        Weekly Spotlight row
+        Named curators
+        Reason to watch each title
       Big bets
-        Wearable auto-logging
-        Calendar-aware reminders
-        Health sync
+        Taste-aware curation
+        Curator and friend lists
+        Fresh rotation engine
       Avoid for now
-        Leaderboards
-        Smart bottle
-        AI coach
+        Full social network
+        Gamified watchlists
+        More algorithm rows
     4 Monetization
-      Freemium - TENSION paywall placement
-      Subscription - low willingness to pay
-      B2B wellness - TENSION who is the customer
-      Affiliate
-      Ads - conflicts with trust
+      Retention - churn reduction
+      Premium tier - TENSION
+      Curator partnerships
+      Studio promoted slots - TENSION
     5 Retention risks
-      Novelty decay - fade prompts into habit
-      Notification fatigue - adaptive frequency
-      Streak guilt - flexible streaks
-      No visible payoff - weekly insights
-      Privacy worries - local-first
+      Looks like Editors Picks
+      Curation fatigue and staleness
+      Curator cost does not scale
+      Niche - only film lovers
+      Picks not on the home screen
     Tensions to debate
-      Automation vs engagement
-      Paywall placement
-      B2C vs B2B
-      Gamification vs intrinsic motivation
-      Personalisation vs privacy
+      Human curation vs algorithm
+      Film lovers vs everyone
+      Editorial independence vs paid promotion
+      Fewer choices vs library value
 ```
 
 ## 1. Core jobs-to-be-done
 
 | Job | Situation | Success looks like |
 |---|---|---|
-| Remind me without breaking my flow | Deep work, meetings, commuting | Drinks water without thinking about it |
-| Know if I'm on track | Mid-afternoon "have I drunk anything?" | Glanceable status, no app open |
-| Build an automatic habit | Routine anchors (coffee, lunch, desk) | Habit holds without reminders after ~8 weeks |
-| Feel the benefit | Fatigue, headaches, low focus | Noticeable energy/focus link to hydration |
+| Choose a great film quickly | Friday evening, sofa, set aside for a good film | Playing within minutes, not 25 minutes of scrolling |
+| Trust the recommendation | Weighing StreamLine vs. Letterboxd / Reddit / friends | No need to check elsewhere first |
+| Feel the evening was well spent | After the film | Not "homework"; confidence the pick was worth it |
+| Know why this, why now | Looking at an unfamiliar title | A clear, credible reason to watch it |
 
 ## 2. Key friction points in existing behavior
 
-- **Forgetting:** attention is occupied; thirst is a late signal.
-- **Logging cost:** open app → tap → choose amount is more effort than drinking.
-- **One-size goals:** "8 glasses" ignores weight, activity, climate.
-- **Notification fatigue:** fixed-interval pings are ignored within days.
-- **Guilt loop:** missed goals feel like failure, so users quit.
-- **Context blindness:** apps don't know about meetings, workouts, or heat.
+- **Repeating, look-alike rows** — recommendations repeat and nothing stands out (UXR-01, 02, 03).
+- **Off-platform decision-making** — users leave to search "best films on StreamLine right now"; the choice happens on a competitor's turf.
+- **Abundance paralysis** — 15,000 titles yet "nothing to watch".
+- **Safe fallback** — sessions end without a play, or with a rewatch (UXR-08; BUG-1091).
+- **No curation signal** — nothing tells the viewer why a title matters now.
+- **Existing "Editor's Picks" row** — exists but has not solved the problem.
 
 ## 3. Feature ideas — effort vs. impact
 
 | | **Low effort** | **High effort** |
 |---|---|---|
-| **High impact** | **Do first:** home/lock-screen widget one-tap log; smart reminder timing (skip when recently logged); anchor-to-routine prompts; personalised daily goal | **Big bets:** wearable/auto-detect sip logging; calendar-aware reminders; Apple Health / Google Fit sync |
-| **Low impact** | **Fill-ins:** themes, streak badges, sounds | **Avoid for now:** social leaderboards, smart-bottle hardware, AI chat coach |
+| **High impact** | **Do first (MVP Spotlight):** small weekly selection on the home screen; named human curators; one-line "why watch this now" per title | **Big bets:** taste-aware ordering of the selection; curator and friend lists; automated freshness/rotation tooling |
+| **Low impact** | **Fill-ins:** curator badges, share-a-pick link | **Avoid for now:** full social network, gamified watchlists, yet another algorithmic row |
 
-⚡ **Tension — automation vs. engagement:** the best outcome is a user who needs the app less. Do we optimise for hydration or for DAU?
+⚡ **Tension — human curation vs. algorithm:** curation builds authority and trust but doesn't scale; algorithms scale but are what viewers already distrust.
 
 ## 4. Monetization paths and tradeoffs
 
+Spotlight is a retention play, so revenue is indirect.
+
 | Path | Upside | Tradeoff |
 |---|---|---|
-| Freemium + premium (smart reminders, insights) | Low barrier, proven model | Paywalling the core value (reminders) hurts outcomes and trust |
-| Subscription (coaching, personalisation) | Predictable revenue | Low willingness to pay for a "simple" utility; high churn |
-| B2B / employer wellness | Larger contracts, built-in retention | Long sales cycle; privacy and surveillance concerns |
-| Affiliate / bottle & hardware partners | Aligned with use case | Weak margins; can feel commercial |
-| Ads | Easy at scale | Conflicts with calm, trusted health positioning |
+| Churn reduction / engagement per title (core case) | Directly addresses the 12-month crisis; protects content spend | Hard to attribute; needs a clean experiment |
+| Premium or add-on tier for curated tiers | Direct revenue from highest-value viewers | Paywalling the fix may exclude the users at risk |
+| Curator / creator partnerships | Credibility and reach | Revenue-share and contract complexity |
+| Studio-promoted placements | Funds curation cost | Undermines the trust that makes Spotlight work |
 
-⚡ **Tension — paywall placement:** charge for the thing that works (reminders) or for extras (insights)?
-⚡ **Tension — B2C vs. B2B:** employer money funds growth but changes who the product serves.
+⚡ **Tension — editorial independence vs. paid promotion:** one sponsored pick can destroy the credibility Spotlight is built on.
 
 ## 5. Retention risks and mitigations
 
 | Risk | Mitigation |
 |---|---|
-| Novelty decay after 2–3 weeks | Shift from reminders to habit anchors; reduce prompts as habit forms |
-| Notification fatigue → muted/uninstalled | Adaptive frequency, quiet hours, learn from dismissals |
-| Streak-break guilt | Flexible streaks, "weekly consistency" over daily perfection |
-| No visible payoff | Weekly insight linking hydration to self-reported energy |
-| Logging friction | One-tap widgets, auto-logging via wearables |
-| Privacy worries (health data) | Local-first storage, clear opt-ins |
-
-⚡ **Tension — gamification vs. intrinsic motivation:** streaks lift short-term retention but can backfire into guilt and churn.
+| "We already have Editor's Picks" — seen as more of the same | Named curators, a clear reason per title, prominent home-screen placement; test against the existing row |
+| Selection goes stale; curation fatigue | Weekly refresh cadence, rotating curators, track repeat-view rate |
+| Curation cost doesn't scale | Start with a small pool; measure cost per incremental retained viewer |
+| Only film lovers benefit (edge case?) | Validate whether decision fatigue is universal; segment results by viewer type |
+| Picks aren't actually watched | Track Spotlight-to-play conversion and sessions ending with no play |
+| Fewer options feels restrictive | Keep full catalogue one tap away; Spotlight supplements, not replaces |
 
 ## Strategic tensions to debate
 
-1. **Automation vs. engagement** — success metric: hydration outcome or app usage?
-2. **Paywall placement** — core reminders vs. premium extras.
-3. **B2C vs. B2B** — who is the customer?
-4. **Gamification vs. intrinsic motivation** — retention lever or long-term risk?
-5. **Personalisation vs. privacy** — calendar/health data improves relevance but raises trust cost.
+1. **Human curation vs. algorithm** — authority vs. scalability.
+2. **Film lovers vs. everyone** — niche fix for the most valuable viewers, or a universal decision-fatigue problem? (Flagged in the cold-read of `problem-hook.md`.)
+3. **Editorial independence vs. paid promotion** — monetization vs. trust.
+4. **Fewer choices vs. library value** — does curating down undermine the "biggest library" advantage?
+5. **Slow trend vs. urgent threat** — is churn risk high-stakes enough to justify a new initiative now?
 
 ## Responses
 
-- **Feature with no strategic answer (why is this a 12-week priority?):** Social leaderboards — no link to the core job (remembering) and they add build cost.
-- **Feature that looks "correct" but has zero strategic weight:** Themes and badges — easy to ship, but they don't change hydration behaviour.
+- **Feature with no strategic answer (why is this a 12-week priority?):** _(not filled in)_
+- **Feature that looks "correct" but has zero strategic weight:** _(not filled in)_
 - **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** _(not filled in)_
