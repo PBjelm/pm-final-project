@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future State Journey: StreamLine Spotlight</title>
+<style>
+@page{size:A4 landscape;margin:10mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#1c2230;background:#f4f6fa;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:1240px;margin:0 auto;padding:24px 28px;display:flex;flex-direction:column;gap:16px}
+header{background:linear-gradient(120deg,#16213e,#2d3a8c);color:#fff;border-radius:12px;padding:18px 24px}
+h1{font-size:26px;letter-spacing:-.3px}
+.strategy{margin-top:6px;font-size:14px;color:#ffd166;font-weight:600}
+.persona{margin-top:10px;font-size:13px;line-height:1.5;color:#dfe5ff}
+.persona b{color:#fff}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:22px}
+.timeline:before{content:"";position:absolute;top:22px;left:4%;right:4%;height:4px;background:#2d3a8c;border-radius:2px}
+.card{position:relative;background:#fff;border-radius:10px;padding:26px 14px 14px;box-shadow:0 2px 8px rgba(20,30,70,.12);border-top:4px solid #2d3a8c;font-size:12px;line-height:1.4;break-inside:avoid}
+.num{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:#ffd166;color:#16213e;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 0 0 2px #2d3a8c}
+.card h2{text-align:center;font-size:17px;color:#2d3a8c;margin-bottom:8px}
+.card dt{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#6b7390;font-weight:700;margin-top:8px}
+.card dd{margin-top:1px}
+.benefit{margin-top:12px;background:#eaf0ff;border-left:4px solid #2d3a8c;border-radius:4px;padding:7px 9px;font-weight:600;color:#16213e}
+.adv{background:#fff;border-radius:10px;padding:14px 20px;box-shadow:0 2px 8px rgba(20,30,70,.12)}
+.adv h3{font-size:15px;color:#2d3a8c;margin-bottom:8px}
+.adv ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;counter-reset:a}
+.adv li{counter-increment:a;font-size:12.5px;line-height:1.4;padding-left:34px;position:relative}
+.adv li:before{content:counter(a);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#2d3a8c;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.adv li b{display:block;color:#16213e}
+footer{font-size:10.5px;color:#6b7390}
+@media print{body{background:#fff}.page{padding:0;gap:10px;max-width:none}.card{box-shadow:none;border:1px solid #d5daea;border-top:4px solid #2d3a8c}}
+@media(max-width:900px){.timeline{grid-template-columns:1fr 1fr}.timeline:before{display:none}.adv ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>Future State Journey: StreamLine Spotlight</h1>
+<div class="strategy">Restore brand authority and win back users through human-led curation.</div>
+<div class="persona"><b>Persona:</b> A paying subscriber who sets aside evenings to watch with StreamLine. <b>Goal:</b> Find something worth watching quickly so the evening feels well spent.</div>
+</header>
+
+<section class="timeline">
+<article class="card"><div class="num">1</div><h2>Arrive</h2><dl>
+<dt>User Action</dt><dd>Opens StreamLine on an evening set aside for watching.</dd>
+<dt>Internal State</dt><dd>Hopeful but wary after past evenings with nothing played.</dd>
+<dt>Pain Point Addressed</dt><dd>Repeating rows (UXR-02, BUG-1091).</dd></dl>
+<div class="benefit">Spotlight leads the home screen &rarr; no scrolling through repeats.</div></article>
+
+<article class="card"><div class="num">2</div><h2>Discover</h2><dl>
+<dt>User Action</dt><dd>Browses a small, regularly refreshed selection from named curators.</dd>
+<dt>Internal State</dt><dd>Curious; the choice feels manageable, not overwhelming.</dd>
+<dt>Pain Point Addressed</dt><dd>Sessions ending without a play (UXR-01, 08).</dd></dl>
+<div class="benefit">Scan a few picks &rarr; decision fatigue replaced by focus.</div></article>
+
+<article class="card"><div class="num">3</div><h2>Decide</h2><dl>
+<dt>User Action</dt><dd>Reads the one-line reason to watch each title now.</dd>
+<dt>Internal State</dt><dd>Confident the pick is worth the evening.</dd>
+<dt>Pain Point Addressed</dt><dd>No reason to try something new (UXR-03).</dd></dl>
+<div class="benefit">Read 'why now' &rarr; choose in minutes, not half the evening.</div></article>
+
+<article class="card"><div class="num">4</div><h2>Watch</h2><dl>
+<dt>User Action</dt><dd>Plays the film; returns next week for the refresh.</dd>
+<dt>Internal State</dt><dd>Satisfied; the evening felt well spent (Tom, UXR-04).</dd>
+<dt>Pain Point Addressed</dt><dd>'The quality of my evenings went down.'</dd></dl>
+<div class="benefit">Play without leaving the app &rarr; trust in StreamLine restored.</div></article>
+</section>
+
+<section class="adv">
+<h3>3 Competitive Advantages over the manual workaround</h3>
+<ol>
+<li><b>Stays in-app</b>The choice is made inside StreamLine, not on YouTube, DVDs or a competitor.</li>
+<li><b>Faster</b>Minutes instead of a long scroll that ends in a rewatch or no play.</li>
+<li><b>Trusted and explained</b>Named human curators give a reason to watch.</li>
+</ol>
+</section>
+
+<footer>Depends on playback fixes (BUG-1042 Samsung Tizen TVs, BUG-1058 saved titles across devices).</footer>
+</div>
+</body>
+</html>
