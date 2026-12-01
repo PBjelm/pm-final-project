@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight — Strategic Map</title>
+<style>
+  :root{--bg:#0f1220;--panel:#181c30;--ink:#eef0fa;--mute:#9aa0bd;--line:#2a2f4d;--tension:#ff5d7a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+  header{padding:28px 32px 8px;max-width:1200px;margin:auto}
+  h1{margin:0 0 6px;font-size:26px}
+  header p{margin:0;color:var(--mute);max-width:820px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:1200px;margin:16px auto 0;padding:0 32px}
+  button.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:13px}
+  button.chip.on{background:var(--tension);border-color:var(--tension);color:#fff}
+  .stage{position:relative;max-width:1200px;margin:10px auto;padding:0 16px}
+  svg#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .layout{display:grid;grid-template-columns:1fr 200px 1fr;gap:22px;align-items:center;padding:16px;position:relative}
+  .col{display:flex;flex-direction:column;gap:22px}
+  .root{background:linear-gradient(135deg,#6c5ce7,#e84393);border-radius:50%;width:190px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:18px;padding:18px;box-shadow:0 0 50px #6c5ce766;margin:auto;z-index:2}
+  .branch{--c:#fff;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s;z-index:2}
+  .branch:hover{transform:translateY(-2px);border-color:var(--c)}
+  .branch h2{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+  .branch h2 span.n{color:var(--c)}
+  .leaf{display:none;margin:8px 0 0;padding:0;list-style:none}
+  .branch.open .leaf{display:block}
+  .leaf li{padding:5px 8px;margin:4px 0;border-radius:8px;background:#ffffff0d;font-size:13.5px}
+  .leaf li small{display:block;color:var(--mute)}
+  .leaf li.t{background:#ff5d7a22;border:1px solid var(--tension)}
+  .leaf li.t::before{content:"⚡ "}
+  .hint{font-size:12px;color:var(--mute);margin-top:4px}
+  body.only .leaf li:not(.t){opacity:.25}
+  section{max-width:1200px;margin:34px auto;padding:0 32px}
+  section h3{font-size:19px;margin:0 0 4px}
+  section>p{color:var(--mute);margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:44px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:10px}
+  .axis{color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.06em}
+  .axis.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+  .quad{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:150px}
+  .quad h4{margin:0 0 8px;font-size:14px}
+  .q1{border-color:#00b894}.q1 h4{color:#00b894}
+  .q2{border-color:#fdcb6e}.q2 h4{color:#fdcb6e}
+  .q4{border-color:#ff7675}.q4 h4{color:#ff7675}
+  .pill{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:#ffffff14;font-size:13px;cursor:pointer;border:1px solid transparent}
+  .pill:hover,.pill.sel{border-color:#fff}
+  #detail{margin-top:12px;min-height:44px;padding:12px 14px;border-radius:10px;background:var(--panel);border:1px dashed var(--line);color:var(--mute)}
+  .risk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer}
+  .risk b{display:block}
+  .risk .fix{display:none;color:#55efc4;margin-top:6px}
+  .risk.open .fix{display:block}
+  .tens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .tcard{background:#ff5d7a14;border:1px solid var(--tension);border-radius:12px;padding:14px}
+  .tcard h4{margin:0 0 8px}
+  .vs{display:flex;gap:8px;align-items:stretch}
+  .side{flex:1;border-radius:8px;padding:8px;background:#ffffff0d;font-size:13px}
+  .side.pick{outline:2px solid #fff}
+  .votes{margin-top:8px;color:var(--mute);font-size:12px}
+  @media(max-width:860px){.layout{grid-template-columns:1fr}.root{width:150px;height:150px;font-size:15px}svg#lines{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>StreamLine Spotlight — Strategic Map</h1>
+  <p>Problem hook: make the catalogue an advantage again by fixing the moment viewers open StreamLine wanting something good and leave without choosing. Click a branch to expand it.</p>
+</header>
+<div class="bar">
+  <button class="chip" id="expand">Expand all</button>
+  <button class="chip" id="collapse">Collapse all</button>
+  <button class="chip" id="tension">⚡ Highlight tensions</button>
+</div>
+
+<div class="stage" id="stage">
+  <svg id="lines"></svg>
+  <div class="layout">
+    <div class="col" id="left"></div>
+    <div class="root" id="root">StreamLine<br>Spotlight</div>
+    <div class="col" id="right"></div>
+  </div>
+</div>
+
+<section>
+  <h3>Feature ideas: effort vs. impact</h3>
+  <p>Click any idea for the rationale.</p>
+  <div class="grid">
+    <div></div><div class="axis">Low effort</div><div class="axis">High effort</div>
+    <div class="axis v">High impact</div>
+    <div class="quad q1"><h4>Do first</h4><div data-q="q1"></div></div>
+    <div class="quad q2"><h4>Big bets</h4><div data-q="q2"></div></div>
+    <div class="axis v">Low impact</div>
+    <div class="quad"><h4>Fill-ins</h4><div data-q="q3"></div></div>
+    <div class="quad q4"><h4>Avoid for now</h4><div data-q="q4"></div></div>
+  </div>
+  <div id="detail">Select a feature idea.</div>
+</section>
+
+<section>
+  <h3>Retention risks → mitigations</h3>
+  <p>Click a risk to reveal the mitigation.</p>
+  <div id="risks"></div>
+</section>
+
+<section>
+  <h3>⚡ Strategic tensions to debate</h3>
+  <p>Click a side to vote in the room; tallies stay in this browser session only.</p>
+  <div class="tens" id="tens"></div>
+</section>
+
+<script>
+const branches = [
+  {n:1,t:"Jobs-to-be-done",c:"#74b9ff",side:"left",items:[
+    ["Choose a great film quickly","Friday 21:00, sofa — playing in minutes, not 25 min of scrolling"],
+    ["Trust the recommendation","No need to check Letterboxd / Reddit first"],
+    ["Feel the evening was well spent","Not “homework”"],
+    ["Know why this, why now","A clear, credible reason to watch"]]},
+  {n:2,t:"Friction points",c:"#fab1a0",side:"left",items:[
+    ["Repeating, look-alike rows","UXR-01, 02, 03"],
+    ["Decision made off-platform","Users search “best films on StreamLine”"],
+    ["15,000 titles, “nothing to watch”","Abundance paralysis"],
+    ["Safe rewatch or no play","UXR-08; BUG-1091"],
+    ["Editor’s Picks exists but doesn’t solve it"]]},
+  {n:3,t:"Feature ideas",c:"#55efc4",side:"left",items:[
+    ["Do first: weekly Spotlight row, named curators, reason-to-watch line"],
+    ["Big bets: taste-aware ordering, curator/friend lists, rotation tooling"],
+    ["Avoid: social network, gamified watchlists, another algo row"],
+    ["See the effort vs. impact matrix below"]]},
+  {n:4,t:"Monetization",c:"#ffeaa7",side:"right",items:[
+    ["Churn reduction (core case)","Protects content spend; needs a clean experiment"],
+    ["Premium / add-on curated tiers","Risk: paywalling the fix for at-risk users"],
+    ["Curator partnerships","Credibility vs. rev-share complexity"],
+    ["Studio-promoted slots","t:Editorial independence vs. paid promotion"]]},
+  {n:5,t:"Retention risks",c:"#a29bfe",side:"right",items:[
+    ["Seen as “just Editor’s Picks”"],
+    ["Selection goes stale"],
+    ["Curation cost doesn’t scale"],
+    ["Only film lovers benefit","t:Niche fix vs. universal problem"],
+    ["See risks → mitigations below"]]},
+  {n:6,t:"Tensions to debate",c:"#ff5d7a",side:"right",items:[
+    ["t:Human curation vs. algorithm"],
+    ["t:Film lovers vs. everyone"],
+    ["t:Editorial independence vs. paid promotion"],
+    ["t:Fewer choices vs. library value"],
+    ["t:Slow trend vs. urgent threat"]]}
+];
+for (const b of branches){
+  const el=document.createElement("div");
+  el.className="branch";el.style.setProperty("--c",b.c);el.dataset.id=b.n;
+  el.innerHTML=`<h2><span>${b.t}</span><span class="n">${b.n}</span></h2><ul class="leaf">`+
+    b.items.map(i=>{
+      let [a,s]=i;let t=false;
+      if(a.startsWith("t:")){a=a.slice(2);t=true}
+      if(s&&s.startsWith("t:")){s=s.slice(2);t=true}
+      return `<li class="${t?"t":""}">${a}${s?`<small>${s}</small>`:""}</li>`}).join("")+`</ul><div class="hint">click to expand</div>`;
+  el.onclick=()=>{el.classList.toggle("open");draw()};
+  document.getElementById(b.side).appendChild(el);
+}
+
+const feats={
+ q1:[["Weekly Spotlight row","Small, regularly refreshed selection on the home screen — the core bet."],
+     ["Named curators","Human authority is the difference vs. a generic Editor’s Picks row."],
+     ["“Why watch now” line","Removes the need to leave for Letterboxd / Reddit."]],
+ q2:[["Taste-aware ordering","Personalises the small set without turning it into another algo row."],
+     ["Curator / friend lists","Extends trust beyond staff curators; needs social plumbing."],
+     ["Rotation tooling","Keeps the weekly refresh sustainable as it scales."]],
+ q3:[["Curator badges","Cheap, but doesn’t change choosing behaviour."],
+     ["Share-a-pick link","Light virality; secondary to the core job."]],
+ q4:[["Social network","Big build, off the core job."],
+     ["Gamified watchlists","Adds homework — the opposite of the goal."],
+     ["Another algorithmic row","Viewers already distrust repeating rows."]]
+};
+for(const q in feats){
+  const box=document.querySelector(`[data-q=${q}]`);
+  feats[q].forEach(([n,d])=>{
+    const p=document.createElement("span");p.className="pill";p.textContent=n;
+    p.onclick=()=>{document.querySelectorAll(".pill").forEach(x=>x.classList.remove("sel"));p.classList.add("sel");
+      document.getElementById("detail").innerHTML=`<b style="color:#fff">${n}</b> — ${d}`};
+    box.appendChild(p)});
+}
+
+const risks=[
+ ["“We already have Editor’s Picks”","Named curators, a reason per title, prominent home placement; test against the existing row."],
+ ["Selection goes stale","Weekly cadence, rotating curators; track repeat-view rate."],
+ ["Curation cost doesn’t scale","Start with a small pool; measure cost per incremental retained viewer."],
+ ["Only film lovers benefit","Validate whether decision fatigue is universal; segment results."],
+ ["Picks aren’t watched","Track Spotlight-to-play conversion and sessions ending with no play."],
+ ["Fewer options feels restrictive","Keep the full catalogue one tap away; Spotlight supplements."]
+];
+for(const [r,f] of risks){
+  const d=document.createElement("div");d.className="risk";
+  d.innerHTML=`<b>${r}</b><div class="fix">✔ ${f}</div>`;d.onclick=()=>d.classList.toggle("open");
+  document.getElementById("risks").appendChild(d);
+}
+
+const tens=[
+ ["Authority vs. scale","Human curation","Algorithm"],
+ ["Who is it for?","Film lovers only","Everyone"],
+ ["Money vs. trust","Paid promotion","Editorial independence"],
+ ["Choice","Fewer, better picks","Full library prominence"],
+ ["Urgency","Urgent threat","Slow trend"]
+];
+const tally={};
+for(const [t,a,b] of tens){
+  tally[t]=[0,0];
+  const c=document.createElement("div");c.className="tcard";
+  c.innerHTML=`<h4>⚡ ${t}</h4><div class="vs"><div class="side" role="button">${a}</div><div class="side" role="button">${b}</div></div><div class="votes">0 – 0</div>`;
+  const sides=c.querySelectorAll(".side"),v=c.querySelector(".votes");
+  sides.forEach((s,i)=>s.onclick=()=>{tally[t][i]++;sides[i].classList.add("pick");v.textContent=tally[t].join(" – ")});
+  document.getElementById("tens").appendChild(c);
+}
+
+document.getElementById("expand").onclick=()=>{document.querySelectorAll(".branch").forEach(b=>b.classList.add("open"));draw()};
+document.getElementById("collapse").onclick=()=>{document.querySelectorAll(".branch").forEach(b=>b.classList.remove("open"));draw()};
+const tb=document.getElementById("tension");
+tb.onclick=()=>{tb.classList.toggle("on");document.body.classList.toggle("only");
+  if(tb.classList.contains("on"))document.querySelectorAll(".branch").forEach(b=>b.classList.add("open"));draw()};
+
+function draw(){
+  const svg=document.getElementById("lines"),st=document.getElementById("stage").getBoundingClientRect();
+  const r=document.getElementById("root").getBoundingClientRect();
+  const rx=r.left+r.width/2-st.left,ry=r.top+r.height/2-st.top;
+  svg.innerHTML="";
+  document.querySelectorAll(".branch").forEach(el=>{
+    const b=el.getBoundingClientRect(),left=el.parentElement.id==="left";
+    const x=(left?b.right:b.left)-st.left,y=b.top+Math.min(b.height/2,22)-st.top,mx=(x+rx)/2;
+    const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d",`M${rx},${ry} C${mx},${ry} ${mx},${y} ${x},${y}`);
+    p.setAttribute("stroke",el.style.getPropertyValue("--c"));p.setAttribute("stroke-width",2.5);p.setAttribute("fill","none");p.setAttribute("opacity",.7);
+    svg.appendChild(p)});
+}
+addEventListener("resize",draw);addEventListener("load",draw);draw();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 **Problem hook:** make the catalogue an advantage again by fixing the moment viewers open StreamLine wanting something good and leave without choosing.
 **Target user:** film lovers who still pay for StreamLine but no longer trust it to find their next great film (Friday 21:00 on the sofa).
+**Interactive version:** open [`strategic-map.html`](strategic-map.html) locally in a browser (expandable branches, clickable effort/impact matrix, tension voting).
 **Legend:** ⚡ = strategic tension to debate.
 
 ```mermaid
