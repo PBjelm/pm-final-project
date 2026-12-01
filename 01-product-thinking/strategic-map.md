@@ -5,24 +5,50 @@
 
 ```mermaid
 mindmap
-  root((Hydration for busy adults))
+  root((Water app for busy adults 25-40))
     1 Jobs-to-be-done
-      Remind me at the right moment
-      Show I'm on track without effort
-      Make drinking water automatic
-      Feel better - energy, focus, skin
+      Remind me without breaking flow
+      Know I am on track at a glance
+      Build an automatic habit
+      Feel the benefit - energy and focus
     2 Friction points
-      Forgetting in focus or meetings
-      Logging feels like a chore
-      Generic goals and nagging
+      Forgetting during focus or meetings
+      Logging costs more than drinking
+      One-size-fits-all goals
       Notification fatigue
-    3 Features
-      Quick wins - widget, smart reminders
-      Big bets - wearable and calendar context
+      Guilt after missed goals
+    3 Features by effort vs impact
+      Do first
+        One-tap widget
+        Smart reminder timing
+        Routine anchors
+        Personalised goal
+      Big bets
+        Wearable auto-logging
+        Calendar-aware reminders
+        Health sync
+      Avoid for now
+        Leaderboards
+        Smart bottle
+        AI coach
     4 Monetization
-      Freemium, subscription, B2B, affiliate
+      Freemium - TENSION paywall placement
+      Subscription - low willingness to pay
+      B2B wellness - TENSION who is the customer
+      Affiliate
+      Ads - conflicts with trust
     5 Retention risks
-      Novelty decay, guilt, no visible payoff
+      Novelty decay - fade prompts into habit
+      Notification fatigue - adaptive frequency
+      Streak guilt - flexible streaks
+      No visible payoff - weekly insights
+      Privacy worries - local-first
+    Tensions to debate
+      Automation vs engagement
+      Paywall placement
+      B2C vs B2B
+      Gamification vs intrinsic motivation
+      Personalisation vs privacy
 ```
 
 ## 1. Core jobs-to-be-done
