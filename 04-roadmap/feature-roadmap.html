@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Feature Roadmap</title>
+<style>
+  :root{
+    --bg:#0f1220;--panel:#171b2e;--card:#1f2440;--text:#eef0fa;--muted:#9aa1c4;--line:#2d3358;
+    --quick:#2fbf71;--major:#4c8dff;--fill:#f5b942;--sink:#e5576b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  header{padding:32px 32px 8px;max-width:1280px;margin:0 auto}
+  h1{margin:0;font-size:28px;letter-spacing:-.5px}
+  h1 span{color:var(--quick)}
+  .sub{color:var(--muted);margin-top:4px;font-size:14px}
+  .toolbar{max-width:1280px;margin:16px auto 0;padding:0 32px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .toolbar b{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--text);padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .chip:hover{background:var(--panel)}
+  .chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  main{max-width:1280px;margin:0 auto;padding:24px 32px 64px}
+  .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.lanes{grid-template-columns:1fr}}
+  .lane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:200px}
+  .lane h2{margin:0;font-size:16px;letter-spacing:.06em}
+  .lane .when{color:var(--muted);font-size:12px;margin:2px 0 14px}
+  .lane.now{border-top:3px solid var(--quick)}
+  .lane.next{border-top:3px solid var(--major)}
+  .lane.later{border-top:3px solid var(--fill)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .card.hidden{display:none}
+  .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .name{font-weight:600;font-size:15px}
+  .id{color:var(--muted);font-weight:500;margin-right:6px}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;color:#10131f}
+  .why{color:var(--text);font-size:13px;margin:10px 0 0}
+  .empty{color:var(--muted);font-size:13px;font-style:italic}
+  .cut{margin-top:32px;border:1px dashed var(--sink);border-radius:14px;padding:18px;background:rgba(229,87,107,.06)}
+  .cut h2{margin:0 0 2px;font-size:16px}
+  .cut .when{color:var(--muted);font-size:12px;margin-bottom:14px}
+  .cutgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .cutgrid .card{margin:0;opacity:.9}
+  .cutgrid .name{text-decoration:line-through;text-decoration-color:rgba(229,87,107,.6)}
+  .legend{margin-top:28px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>StreamLine <span>Spotlight</span> · Feature Roadmap</h1>
+  <div class="sub">Team: 2 engineers + 1 designer</div>
+</header>
+
+<div class="toolbar" id="filters">
+  <b>Filter</b>
+</div>
+
+<main>
+  <div class="lanes">
+    <section class="lane now"><h2>NOW</h2><div class="when">3-week sprint</div><div id="now"></div></section>
+    <section class="lane next"><h2>NEXT</h2><div class="when">Following 1-2 sprints</div><div id="next"></div></section>
+    <section class="lane later"><h2>LATER</h2><div class="when">Backlog</div><div id="later"></div></section>
+  </div>
+
+  <section class="cut">
+    <h2>✂ Cut List</h2>
+    <div class="when">Deliberately not building</div>
+    <div class="cutgrid" id="cut"></div>
+  </section>
+
+  <div class="legend">Quadrant = value vs. effort: Quick Win (high value, low effort) · Major Project (high value, high effort) · Fill-In (low value, low effort) · Time Sinker (low value, high effort).</div>
+</main>
+
+<script>
+const Q = {
+  "Quick Win":{c:"var(--quick)"},
+  "Major Project":{c:"var(--major)"},
+  "Fill-In":{c:"var(--fill)"},
+  "Time Sinker":{c:"var(--sink)"}
+};
+const items = [
+  {id:"A1",name:"Spotlight Curated Rail",q:"Quick Win",lane:"now",why:"Replaces the repeating rows (UXR-02, BUG-1091) on the home screen and goes straight at play starts."},
+  {id:"A2",name:"'Why You'll Love This' Label",q:"Major Project",lane:"next",why:"Fixes \"no reason to pick now\", but an AI taste match risks the distrust viewers already have."},
+  {id:"A3",name:"Hidden Gem Badge",q:"Fill-In",lane:"later",why:"Cheap, but a badge doesn't tell a viewer why to watch tonight, so it barely moves play starts."},
+  {id:"A6",name:"Spotlight Digest Email",q:"Fill-In",lane:"later",why:"Reaches people outside the app, but your persona leaves while inside it."},
+  {id:"A4",name:"Mood-Based Entry Point",q:"Time Sinker",lane:"cut",why:"Mood fits the research (UXR-07, UXR-09), but a step at login could hurt play starts and the guardrail."},
+  {id:"A5",name:"Personalized Spotlight Queue",q:"Time Sinker",lane:"cut",why:"Needs a taste model, and the retention lift so far came from human curation, not personalization."},
+  {id:"A7",name:"Curator Profiles",q:"Time Sinker",lane:"cut",why:"Builds authority, but nothing in the interviews asks for following curators."},
+  {id:"A8",name:"Watch Party (Spotlight)",q:"Time Sinker",lane:"cut",why:"Social viewing is off the persona's core friction and too big for the sprint."},
+  {id:"A9",name:"Advanced Filter Engine",q:"Time Sinker",lane:"cut",why:"Helps people who know what they want, the opposite of your persona, and adds more choices."},
+  {id:"A10",name:"Offline Download (Spotlight)",q:"Time Sinker",lane:"cut",why:"Doesn't touch choosing and needs platform work on every device."}
+];
+
+const esc = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+for(const lane of ["now","next","later","cut"]){
+  const el = document.getElementById(lane);
+  const list = items.filter(i => i.lane === lane);
+  el.innerHTML = list.map(i => `
+    <article class="card" data-q="${i.q}">
+      <div class="top">
+        <div class="name"><span class="id">${i.id}</span>${esc(i.name)}</div>
+        <span class="badge" style="background:${Q[i.q].c}">${i.q}</span>
+      </div>
+      <p class="why">${esc(i.why)}</p>
+    </article>`).join("") || '<div class="empty">Nothing here</div>';
+}
+
+const box = document.getElementById("filters");
+function mk(label, q, color){
+  const b = document.createElement("button");
+  b.className = "chip" + (q==="all" ? " active" : "");
+  b.innerHTML = (color ? `<span class="dot" style="background:${color}"></span>` : "") + label;
+  b.onclick = () => {
+    box.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".card").forEach(c => c.classList.toggle("hidden", q!=="all" && c.dataset.q!==q));
+  };
+  box.appendChild(b);
+}
+mk("All","all");
+Object.entries(Q).forEach(([k,v]) => mk(k,k,v.c));
+</script>
+</body>
+</html>
