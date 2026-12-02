@@ -6,9 +6,9 @@
 
 ## Responses
 
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
+- **The "Now" feature I'm scoping (name + one-line core description):** A1 Spotlight Curated Rail: one hand-picked rail at the top of Home so an evening viewer finds something worth watching and starts playing quickly. Full PRD: [prd-a1-spotlight-curated-rail.md](prd-a1-spotlight-curated-rail.md)
+- **My finalized Must-Haves (after overriding the AI):** Single rail above algorithmic rows; manually curated ~10-12 titles via config/admin list; one-tap play; no repeats vs algorithmic rows; event tracking; feature flag with randomised holdout. (See MoSCoW in the PRD.)
 - **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
 - **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
 - **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+- **My shareable prototype URL:** Local file [spotlight-prototype.html](spotlight-prototype.html)
