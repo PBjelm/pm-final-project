@@ -4,33 +4,76 @@
 <title>StreamLine – Spotlight prototype</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d0f14;color:#e8eaf0;font:14px/1.4 system-ui,sans-serif}
-#app{max-width:480px;margin:0 auto;padding:12px 0 24px}
-h1{font-size:18px;margin:4px 14px 12px;color:#ff4d6d}
-h2{font-size:15px;margin:16px 14px 8px;display:flex;justify-content:space-between;align-items:baseline}
-h2 a,.link{color:#7fb0ff;font-size:12px;cursor:pointer;background:none;border:0;padding:0}
-.row{display:flex;gap:10px;overflow-x:auto;padding:0 14px 4px;scroll-snap-type:x proximity}
-.card{flex:0 0 120px;scroll-snap-align:start;cursor:pointer}
-.poster{aspect-ratio:2/3;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000;position:relative;overflow:hidden;box-shadow:0 3px 10px #0008}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.poster svg{position:absolute;inset:0;width:100%;height:100%}.poster span{position:relative}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000b)}.poster span{z-index:1}
-.why{font-size:11px;color:#aab;margin-top:4px;min-height:0}
-.skel .poster{background:#1c202b;animation:p 1s infinite alternate}
-.skel .why{height:10px;background:#1c202b;border-radius:4px;width:90%}
-@keyframes p{to{opacity:.4}}
-.list{padding:0 14px}
-.item{display:flex;gap:10px;margin-bottom:12px;align-items:center}
-.item .poster{flex:0 0 60px;font-size:10px}
-.item .info{flex:1}.item b{display:block}
-.meta{font-size:11px;color:#889}
-button.play{background:#ff4d6d;border:0;color:#fff;border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer}
-.back{margin:4px 14px;font-size:20px;background:none;border:0;color:#e8eaf0;cursor:pointer}
-.player{margin:8px 14px;aspect-ratio:16/9;background:#000;border-radius:10px;position:relative;overflow:hidden}
-.player svg{width:100%;height:100%;display:block}.player .t{position:absolute;left:12px;bottom:10px;font-weight:700;font-size:16px}
-.player .tag{position:absolute;left:12px;top:10px;background:#ff4d6d;border-radius:4px;padding:2px 8px;font-size:12px}
-.player .pb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;opacity:.5}
-.panel{margin:20px 14px 0;padding:10px;border:1px dashed #445;border-radius:8px;font-size:12px}
-.panel h3{margin:0 0 6px;font-size:12px;color:#889;text-transform:uppercase}
-.panel button,.panel select{margin:2px 4px 2px 0;background:#1c202b;color:#e8eaf0;border:1px solid #334;border-radius:5px;padding:4px 8px;font-size:12px}
-#log{font:11px/1.5 ui-monospace,monospace;max-height:110px;overflow:auto;background:#07080b;padding:6px;border-radius:5px;margin-top:6px}
+:root{--glass:rgba(40,42,52,.55);--line:rgba(255,255,255,.14)}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#f5f5f7;font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:1100px;margin:0 auto;padding:0 0 110px}
+button{font-family:inherit}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.nav .sub{color:#a1a1a6;font-size:13px}
+.round{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:17px;cursor:pointer;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .2s,background .2s}
+.round:hover{transform:scale(1.1);background:rgba(255,255,255,.25)}
+.hero{position:relative;min-height:62vh;max-height:560px;display:flex;align-items:flex-end;overflow:hidden;border-radius:0 0 28px 28px;margin-bottom:8px}
+.hero .bg{position:absolute;inset:-6%;filter:blur(3px) saturate(1.15);transform:scale(1.06);animation:drift 18s ease-in-out infinite alternate}
+.hero .bg img,.hero .bg svg{width:100%;height:100%;object-fit:cover;display:block}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 4%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.05) 80%),linear-gradient(to right,rgba(0,0,0,.6),transparent 65%)}
+@keyframes drift{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero .copy{position:relative;z-index:1;padding:28px 24px 34px;max-width:620px;animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d1d1d6;margin-bottom:8px}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 10px;font-weight:700}
+.hero .reason{font-size:17px;color:#e5e5ea;margin:0 0 6px}
+.hero .meta{color:#a1a1a6;font-size:14px;margin-bottom:18px;display:block}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.primary{background:#fff;color:#000}.btn.primary:hover{transform:scale(1.05);box-shadow:0 8px 30px rgba(255,255,255,.3)}
+.btn.glass{background:var(--glass);color:#fff;border:1px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}.btn.glass:hover{background:rgba(255,255,255,.25);transform:scale(1.04)}
+.hero.skel{background:#16161a}.hero.skel .copy{width:100%}
+.bar{height:16px;border-radius:8px;background:#26262c;margin:10px 0;animation:p 1s infinite alternate}
+h2{font-size:22px;letter-spacing:-.02em;font-weight:700;margin:30px 24px 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a,.link{color:#a1a1a6;font-size:14px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;transition:color .2s}
+h2 a:hover,.link:hover{color:#fff}
+.row{display:flex;gap:18px;overflow-x:auto;padding:14px 24px 26px;scroll-snap-type:x proximity;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 168px;scroll-snap-align:start;cursor:pointer;perspective:700px}
+.poster{aspect-ratio:2/3;border-radius:16px;display:flex;align-items:flex-end;padding:10px;font-weight:600;font-size:13px;text-shadow:0 1px 4px #000;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card:hover .poster{transform:scale(1.07) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.55),0 0 38px rgba(255,255,255,.18)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.7))}
+.poster span{position:relative;z-index:1}
+.why{font-size:12px;color:#a1a1a6;margin-top:10px;padding:0 2px}
+.skel .poster{background:#1c1c22;animation:p 1s infinite alternate;box-shadow:none}
+.skel .why{height:10px;background:#1c1c22;border-radius:5px;width:90%}
+@keyframes p{to{opacity:.45}}
+.list{padding:0 24px;display:grid;gap:14px}
+.item{display:flex;gap:16px;align-items:center;padding:12px;border-radius:20px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .2s,background .2s}
+.item:hover{transform:scale(1.015);background:rgba(70,72,86,.6)}
+.item .poster{flex:0 0 72px;font-size:10px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.item .poster span{display:none}
+.item .info{flex:1}.item b{display:block;font-size:17px;letter-spacing:-.01em}
+.item .why{margin-top:4px}
+.meta{font-size:13px;color:#a1a1a6}
+.page-title{margin:18px 24px 4px;font-size:34px;letter-spacing:-.03em}
+.stage{position:relative;margin:16px 20px;aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.stage .art{position:absolute;inset:0;animation:drift 20s ease-in-out infinite alternate;filter:saturate(1.1)}
+.stage .art img,.stage .art svg{width:100%;height:100%;object-fit:cover;display:block}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 45%,rgba(0,0,0,.4))}
+.stage .t{position:absolute;z-index:2;left:22px;bottom:56px;font-weight:700;font-size:clamp(22px,4.5vw,40px);letter-spacing:-.02em}
+.stage .tag{position:absolute;z-index:2;left:18px;top:18px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);animation:rise .4s both}
+.stage .pb{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;opacity:.55}
+.stage .scrub{position:absolute;z-index:2;left:22px;right:22px;bottom:24px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.stage .scrub i{display:block;height:100%;width:3%;background:#fff;border-radius:2px;animation:prog 60s linear forwards}
+@keyframes prog{to{width:100%}}
+.below{margin:0 24px}
+.drawer{position:fixed;right:14px;bottom:14px;z-index:30;width:min(360px,calc(100vw - 28px))}
+.drawer .toggle{margin-left:auto;display:block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:#d1d1d6;font-size:12px;cursor:pointer;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.panel{margin-top:8px;padding:14px;border-radius:20px;background:rgba(30,30,36,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);font-size:12px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.panel h3{margin:0 0 8px;font-size:11px;color:#a1a1a6;text-transform:uppercase;letter-spacing:.1em}
+.panel button,.panel select{margin:3px 4px 3px 0;background:rgba(255,255,255,.1);color:#f5f5f7;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px}
+#log{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:120px;overflow:auto;background:rgba(0,0,0,.5);padding:8px;border-radius:10px;margin-top:8px;color:#c7c7cc}
+@media(max-width:600px){.card{flex-basis:136px}.hero{min-height:56vh}.hero .reason{font-size:15px}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -113,14 +156,19 @@ function art(t){
 function poster(t,cls){ return `<div class="poster ${cls||""}">${POSTER_IMG[t]?`<img src="${POSTER_IMG[t]}" alt="">`:art(t)}<span>${esc(t)}</span></div>`; }
 function whyLine(p){ return p.reason?`<div class="why">${esc(p.reason.slice(0,90))}</div>`:""; }
 
+function navbar(back){ return `<div class="nav">${back?`<button class="round" data-act="${back}" aria-label="Back">‹</button>`:""}<span class="brand">StreamLine</span>${back?"":`<span class="sub">Home</span>`}</div>`; }
+function heroArt(t){ return POSTER_IMG[t]?`<img src="${POSTER_IMG[t]}" alt="">`:art(t); }
 function home(){
-  let h=`<h1>StreamLine</h1>`;
+  let h=navbar();
   if(state.flag==="on"){
     if(state.loading){
-      h+=`<h2>Spotlight</h2><div class="row" id="rail">${Array(5).fill(`<div class="card skel"><div class="poster"></div><div class="why"></div></div>`).join("")}</div>`;
+      h+=`<section class="hero skel"><div class="copy"><div class="bar" style="width:30%"></div><div class="bar" style="height:44px;width:70%"></div><div class="bar" style="width:55%"></div></div></section>`+
+        `<h2>Spotlight</h2><div class="row" id="rail">${Array(6).fill(`<div class="card skel"><div class="poster"></div><div class="why"></div></div>`).join("")}</div>`;
     } else if(railVisible()){
       if(!state.impressionLogged){ state.impressionLogged=true; log("rail_impression",railPicks().length+" cards"); }
-      h+=`<h2>Spotlight — tonight's picks <a data-act="expand">See all ›</a></h2><div class="row" id="rail">`+
+      const f=railPicks()[0];
+      h+=`<section class="hero"><div class="bg">${heroArt(f.title)}</div><div class="copy"><div class="eyebrow">Spotlight · Tonight</div><h1>${esc(f.title)}</h1>${f.reason?`<p class="reason">${esc(f.reason.slice(0,90))}</p>`:""}<span class="meta">${esc(f.runtime)}</span><div class="btns"><button class="btn primary" data-act="play" data-id="${f.id}">▶ Play</button><button class="btn glass" data-act="expand">See all picks</button></div></div></section>`+
+        `<h2>Spotlight — tonight's picks <a data-act="expand">See all ›</a></h2><div class="row" id="rail">`+
         railPicks().map(p=>`<div class="card" data-act="play" data-id="${p.id}">${poster(p.title)}${whyLine(p)}</div>`).join("")+`</div>`;
     }
   }
@@ -132,22 +180,24 @@ function home(){
   return h;
 }
 function expanded(){
-  return `<button class="back" data-act="home" aria-label="Back">←</button><h2>Spotlight — all picks</h2><div class="list">`+
-   available().map(p=>`<div class="item">${poster(p.title)}<div class="info"><b>${esc(p.title)}</b><span class="meta">${esc(p.runtime)}</span>${whyLine(p)}</div><button class="play" data-act="play" data-id="${p.id}">Play</button></div>`).join("")+`</div>`;
+  return navbar("home")+`<h1 class="page-title">Spotlight</h1><h2 style="margin-top:4px"><span class="meta" style="font-weight:400">All of tonight's picks</span></h2><div class="list">`+
+   available().map(p=>`<div class="item">${poster(p.title)}<div class="info"><b>${esc(p.title)}</b><span class="meta">${esc(p.runtime)}</span>${whyLine(p)}</div><button class="btn primary" data-act="play" data-id="${p.id}">▶ Play</button></div>`).join("")+`</div>`;
 }
 function player(){
   const p=state.playing;
-  return `<div class="player"><div style="position:absolute;inset:0;opacity:.8">${POSTER_IMG[p.title]?`<img src="${POSTER_IMG[p.title]}" style="width:100%;height:100%;object-fit:cover" alt="">`:art(p.title)}</div>${state.tag?`<span class="tag">From Spotlight</span>`:""}<div class="pb">▶</div><div class="t">${esc(p.title)}</div></div>
-  <div style="margin:8px 14px"><span class="meta">Now playing (simulated)</span><br>
-  ${p.source==="spotlight"?`<button class="link" data-act="expand" style="font-size:14px">← Back to Spotlight</button>`:`<button class="link" data-act="home" style="font-size:14px">← Back to Home</button>`}</div>`;
+  return navbar(p.source==="spotlight"?"expand":"home")+`<div class="stage"><div class="art">${heroArt(p.title)}</div>${state.tag?`<span class="tag">From Spotlight</span>`:""}<div class="pb">▶</div><div class="t">${esc(p.title)}</div><div class="scrub"><i></i></div></div>
+  <div class="below"><span class="meta">Now playing (simulated)</span><br>
+  ${p.source==="spotlight"?`<button class="link" data-act="expand" style="font-size:15px;margin-top:8px">← Back to Spotlight</button>`:`<button class="link" data-act="home" style="font-size:15px;margin-top:8px">← Back to Home</button>`}</div>`;
 }
+let drawerOpen=false;
 function panel(){
-  return `<div class="panel"><h3>Demo controls</h3>
+  const body=`<div class="panel"><h3>Demo controls</h3>
   Group: <select data-act="flag"><option value="on" ${state.flag==="on"?"selected":""}>Spotlight on</option><option value="holdout" ${state.flag==="holdout"?"selected":""}>Holdout (no rail)</option></select><br>
   Mark unavailable: <select id="un">${SPOTLIGHT_CONFIG.picks.map(p=>`<option value="${p.id}">${esc(p.title)}${state.unavailable.has(p.id)?" (unavail.)":""}</option>`).join("")}</select>
   <button data-act="toggleun">Toggle</button> <button data-act="markfirst">Mark first unavailable</button><br>
   <button data-act="reset">Reset</button> <span class="meta">Available: ${available().length} · visit played: ${state.visitPlayed}</span>
   <div id="log">${state.log.length?state.log.map(esc).join("<br>"):"(event log empty)"}</div></div>`;
+  return `<div class="drawer"><button class="toggle" data-act="drawer">${drawerOpen?"Hide":"Demo controls · event log"}</button>${drawerOpen?body:""}</div>`;
 }
 function render(){
   const un=document.getElementById("un"); const sel=un&&un.value;
@@ -164,6 +214,7 @@ document.getElementById("app").addEventListener("click",e=>{
   if(a==="play"){ const p=SPOTLIGHT_CONFIG.picks.find(x=>x.id===el.dataset.id); play("spotlight",p.title); }
   else if(a==="playalgo") play("algorithmic",el.dataset.t);
   else if(a==="expand") go("expanded");
+  else if(a==="drawer"){ drawerOpen=!drawerOpen; render(); }
   else if(a==="home"){ state.screen="home"; render(); }
   else if(a==="toggleun"){ const id=document.getElementById("un").value; state.unavailable.has(id)?state.unavailable.delete(id):state.unavailable.add(id); log("title_availability",id+(state.unavailable.has(id)?" unavailable":" available")); render(); }
   else if(a==="markfirst"){ const p=available()[0]; if(p){state.unavailable.add(p.id); log("title_availability",p.id+" unavailable");} render(); }
@@ -171,6 +222,14 @@ document.getElementById("app").addEventListener("click",e=>{
 });
 document.getElementById("app").addEventListener("change",e=>{
   if(e.target.dataset.act==="flag"){ state.flag=e.target.value; log("flag_changed",state.flag); state.screen="home"; startLoad(); render(); }
+});
+document.getElementById("app").addEventListener("mousemove",e=>{
+  const c=e.target.closest(".card"); if(!c||c.classList.contains("skel")) return;
+  const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5, po=c.querySelector(".poster");
+  po.style.setProperty("--ry",(x*12)+"deg"); po.style.setProperty("--rx",(-y*12)+"deg");
+});
+document.getElementById("app").addEventListener("mouseout",e=>{
+  const c=e.target.closest(".card"); if(c&&!c.contains(e.relatedTarget)){const po=c.querySelector(".poster"); if(po){po.style.removeProperty("--rx");po.style.removeProperty("--ry");}}
 });
 startLoad(); render();
 </script></body></html>
