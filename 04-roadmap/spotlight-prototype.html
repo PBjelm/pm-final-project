@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamLine – Spotlight prototype</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0f14;color:#e8eaf0;font:14px/1.4 system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;padding:12px 0 24px}
+h1{font-size:18px;margin:4px 14px 12px;color:#ff4d6d}
+h2{font-size:15px;margin:16px 14px 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a,.link{color:#7fb0ff;font-size:12px;cursor:pointer;background:none;border:0;padding:0}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 14px 4px;scroll-snap-type:x proximity}
+.card{flex:0 0 120px;scroll-snap-align:start;cursor:pointer}
+.poster{aspect-ratio:2/3;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000}
+.why{font-size:11px;color:#aab;margin-top:4px;min-height:0}
+.skel .poster{background:#1c202b;animation:p 1s infinite alternate}
+.skel .why{height:10px;background:#1c202b;border-radius:4px;width:90%}
+@keyframes p{to{opacity:.4}}
+.list{padding:0 14px}
+.item{display:flex;gap:10px;margin-bottom:12px;align-items:center}
+.item .poster{flex:0 0 60px;font-size:10px}
+.item .info{flex:1}.item b{display:block}
+.meta{font-size:11px;color:#889}
+button.play{background:#ff4d6d;border:0;color:#fff;border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer}
+.back{margin:4px 14px;font-size:20px;background:none;border:0;color:#e8eaf0;cursor:pointer}
+.player{margin:8px 14px;aspect-ratio:16/9;background:#000;border-radius:10px;position:relative;overflow:hidden}
+.player .t{position:absolute;left:12px;bottom:10px;font-weight:700;font-size:16px}
+.player .tag{position:absolute;left:12px;top:10px;background:#ff4d6d;border-radius:4px;padding:2px 8px;font-size:12px}
+.player .pb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;opacity:.5}
+.panel{margin:20px 14px 0;padding:10px;border:1px dashed #445;border-radius:8px;font-size:12px}
+.panel h3{margin:0 0 6px;font-size:12px;color:#889;text-transform:uppercase}
+.panel button,.panel select{margin:2px 4px 2px 0;background:#1c202b;color:#e8eaf0;border:1px solid #334;border-radius:5px;padding:4px 8px;font-size:12px}
+#log{font:11px/1.5 ui-monospace,monospace;max-height:110px;overflow:auto;background:#07080b;padding:6px;border-radius:5px;margin-top:6px}
+</style></head><body>
+<div id="app"></div>
+<script>
+// ---- Single editable config: rail data lives here ----
+const SPOTLIGHT_CONFIG = {
+  minAvailable: 6,
+  railSize: 10,
+  picks: [
+    {id:"s1", title:"Harbor Lights", runtime:"1h 52m", reason:"A slow-burn mystery that rewards a quiet Tuesday night."},
+    {id:"s2", title:"The Last Orchard", runtime:"2h 04m", reason:"Gorgeous, gentle drama — perfect for winding down."},
+    {id:"s3", title:"Neon Tide", runtime:"1h 38m", reason:"Fast, funny heist; you'll be hooked in ten minutes."},
+    {id:"s4", title:"Paper Moons", runtime:"1h 29m", reason:"Short and sweet: finish it before bedtime."},
+    {id:"s5", title:"Cold Frequency", runtime:"1h 47m", reason:"Tense sci-fi thriller that never lets go."},
+    {id:"s6", title:"Sunday Roast", runtime:"1h 41m", reason:"A family comedy that feels like a warm blanket."},
+    {id:"s7", title:"Glass Kingdom", runtime:"2h 12m", reason:"Epic fantasy worth settling into for the whole evening."},
+    {id:"s8", title:"Midnight Ferry", runtime:"1h 33m", reason:""},
+    {id:"s9", title:"Dust & Diamonds", runtime:"1h 58m", reason:"Sharp western with a killer final act."},
+    {id:"s10", title:"Little Thunder", runtime:"1h 25m", reason:"Feel-good underdog story, easy to love."},
+    {id:"s11", title:"Echo Park Nights", runtime:"1h 44m", reason:"Stylish LA crime tale with a great soundtrack."},
+    {id:"s12", title:"The Quiet Summit", runtime:"1h 50m", reason:"Breathtaking mountain doc — calm and absorbing."}
+  ]
+};
+// Algorithmic rows (some titles intentionally duplicate Spotlight picks; they get removed when rail shows)
+const ALGO_ROWS = [
+  {name:"Because you watched", titles:[["a1","Harbor Lights"],["a2","Red Canyon"],["a3","Neon Tide"],["a4","Iron Garden"],["a5","Blue Hour"],["a6","Sunday Roast"],["a7","Night Shift"]]},
+  {name:"Trending now", titles:[["a8","Cold Frequency"],["a9","Wild Atlas"],["a10","Paper Moons"],["a11","Moth & Flame"],["a12","Glass Kingdom"],["a13","City of Salt"]]},
+  {name:"Continue exploring", titles:[["a14","Echo Park Nights"],["a15","Tin Soldiers"],["a16","Long Way Home"],["a17","The Quiet Summit"],["a18","Fox Hollow"],["a19","Zero Gravity"]]}
+];
+
+// ---- State ----
+let state;
+function fresh(){ return {screen:"home", flag:"on", unavailable:new Set(), loading:true, log:[],
+  impressionLogged:false, visitPlayed:false, playing:null, tag:false}; }
+let tagTimer=null, loadTimer=null;
+state=fresh();
+
+const COLORS=["#c0392b","#2e86c1","#27ae60","#8e44ad","#d35400","#16a085","#2c3e50","#b7950b","#7f8c8d","#c2185b"];
+const colorOf=s=>COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function log(ev,extra){ state.log.push(new Date().toLocaleTimeString()+"  "+ev+(extra?" · "+extra:"")); }
+const available=()=>SPOTLIGHT_CONFIG.picks.filter(p=>!state.unavailable.has(p.id));
+const railVisible=()=>state.flag==="on" && available().length>=SPOTLIGHT_CONFIG.minAvailable;
+const railPicks=()=>available().slice(0,SPOTLIGHT_CONFIG.railSize);
+
+function startLoad(){
+  state.loading=true; state.impressionLogged=false; clearTimeout(loadTimer);
+  loadTimer=setTimeout(()=>{state.loading=false;render();},600);
+}
+function go(screen){ state.screen=screen; render(); }
+
+function play(source,title){
+  if(source==="spotlight") log("rail_play",title);
+  if(!state.visitPlayed){ state.visitPlayed=true; log("visit_play_start",title+" (source: "+source+")"); }
+  state.playing={title,source}; state.screen="player";
+  state.tag=source==="spotlight"; clearTimeout(tagTimer);
+  if(state.tag) tagTimer=setTimeout(()=>{state.tag=false;render();},3000);
+  render();
+}
+
+function poster(t,cls){ return `<div class="poster ${cls||""}" style="background:linear-gradient(160deg,${colorOf(t)},#111)">${esc(t)}</div>`; }
+function whyLine(p){ return p.reason?`<div class="why">${esc(p.reason.slice(0,90))}</div>`:""; }
+
+function home(){
+  let h=`<h1>StreamLine</h1>`;
+  if(state.flag==="on"){
+    if(state.loading){
+      h+=`<h2>Spotlight</h2><div class="row" id="rail">${Array(5).fill(`<div class="card skel"><div class="poster"></div><div class="why"></div></div>`).join("")}</div>`;
+    } else if(railVisible()){
+      if(!state.impressionLogged){ state.impressionLogged=true; log("rail_impression",railPicks().length+" cards"); }
+      h+=`<h2>Spotlight — tonight's picks <a data-act="expand">See all ›</a></h2><div class="row" id="rail">`+
+        railPicks().map(p=>`<div class="card" data-act="play" data-id="${p.id}">${poster(p.title)}${whyLine(p)}</div>`).join("")+`</div>`;
+    }
+  }
+  const hide=new Set(railVisible()||(state.flag==="on"&&state.loading)?SPOTLIGHT_CONFIG.picks.map(p=>p.title):[]);
+  ALGO_ROWS.forEach(r=>{
+    const ts=r.titles.filter(t=>!hide.has(t[1]));
+    h+=`<h2>${esc(r.name)}</h2><div class="row">`+ts.map(t=>`<div class="card" data-act="playalgo" data-t="${esc(t[1])}">${poster(t[1])}</div>`).join("")+`</div>`;
+  });
+  return h;
+}
+function expanded(){
+  return `<button class="back" data-act="home" aria-label="Back">←</button><h2>Spotlight — all picks</h2><div class="list">`+
+   available().map(p=>`<div class="item">${poster(p.title)}<div class="info"><b>${esc(p.title)}</b><span class="meta">${esc(p.runtime)}</span>${whyLine(p)}</div><button class="play" data-act="play" data-id="${p.id}">Play</button></div>`).join("")+`</div>`;
+}
+function player(){
+  const p=state.playing;
+  return `<div class="player" style="background:linear-gradient(160deg,${colorOf(p.title)},#000)">${state.tag?`<span class="tag">From Spotlight</span>`:""}<div class="pb">▶</div><div class="t">${esc(p.title)}</div></div>
+  <div style="margin:8px 14px"><span class="meta">Now playing (simulated)</span><br>
+  ${p.source==="spotlight"?`<button class="link" data-act="expand" style="font-size:14px">← Back to Spotlight</button>`:`<button class="link" data-act="home" style="font-size:14px">← Back to Home</button>`}</div>`;
+}
+function panel(){
+  return `<div class="panel"><h3>Demo controls</h3>
+  Group: <select data-act="flag"><option value="on" ${state.flag==="on"?"selected":""}>Spotlight on</option><option value="holdout" ${state.flag==="holdout"?"selected":""}>Holdout (no rail)</option></select><br>
+  Mark unavailable: <select id="un">${SPOTLIGHT_CONFIG.picks.map(p=>`<option value="${p.id}">${esc(p.title)}${state.unavailable.has(p.id)?" (unavail.)":""}</option>`).join("")}</select>
+  <button data-act="toggleun">Toggle</button> <button data-act="markfirst">Mark first unavailable</button><br>
+  <button data-act="reset">Reset</button> <span class="meta">Available: ${available().length} · visit played: ${state.visitPlayed}</span>
+  <div id="log">${state.log.length?state.log.map(esc).join("<br>"):"(event log empty)"}</div></div>`;
+}
+function render(){
+  const un=document.getElementById("un"); const sel=un&&un.value;
+  const body=state.screen==="home"?home():state.screen==="expanded"?expanded():player();
+  const keepScroll=window.scrollY;
+  document.getElementById("app").innerHTML=body+panel();
+  const u2=document.getElementById("un"); if(sel&&u2) u2.value=sel;
+  const lg=document.getElementById("log"); if(lg) lg.scrollTop=lg.scrollHeight;
+  window.scrollTo(0,keepScroll);
+}
+document.getElementById("app").addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]"); if(!el||el.tagName==="SELECT") return;
+  const a=el.dataset.act;
+  if(a==="play"){ const p=SPOTLIGHT_CONFIG.picks.find(x=>x.id===el.dataset.id); play("spotlight",p.title); }
+  else if(a==="playalgo") play("algorithmic",el.dataset.t);
+  else if(a==="expand") go("expanded");
+  else if(a==="home"){ state.screen="home"; render(); }
+  else if(a==="toggleun"){ const id=document.getElementById("un").value; state.unavailable.has(id)?state.unavailable.delete(id):state.unavailable.add(id); log("title_availability",id+(state.unavailable.has(id)?" unavailable":" available")); render(); }
+  else if(a==="markfirst"){ const p=available()[0]; if(p){state.unavailable.add(p.id); log("title_availability",p.id+" unavailable");} render(); }
+  else if(a==="reset"){ clearTimeout(tagTimer); state=fresh(); startLoad(); render(); }
+});
+document.getElementById("app").addEventListener("change",e=>{
+  if(e.target.dataset.act==="flag"){ state.flag=e.target.value; log("flag_changed",state.flag); state.screen="home"; startLoad(); render(); }
+});
+startLoad(); render();
+</script></body></html>
