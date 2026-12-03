@@ -4,6 +4,8 @@
 
 This is a **template repo**. Click **Use this template → Create a new repository**, name it something like `pm-final-project`, and fill in one folder per module as you go. This is an **individual project**: your work is yours alone.
 
+**Live presentation:** [StreamLine final presentation](https://pbjelm.github.io/pm-final-project/final-presentation.html)
+
 ---
 
 ## Deliverables at a glance
@@ -20,7 +22,7 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 | 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
 | 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | [`final-presentation.html`](https://pbjelm.github.io/pm-final-project/final-presentation.html) |
 
 ## The project in one sentence
 
