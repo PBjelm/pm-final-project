@@ -31,20 +31,19 @@ _A concise overview of your launch plan: channels, launch size, and overall stra
 - **Channel 1 (owned):** the in-app Spotlight rail itself, plus a short first-visit callout. It reaches the persona at the moment of misery.
 - **Channel 2 (owned):** one email or push to Casual Browsers saying "tonight's picks, chosen by people". It reaches people who haven't opened the app lately.
 - **Channel 3 (earned):** release notes and a short editorial post about how the picks are chosen. Low cost, and it addresses distrust of recommendations.
-- No paid channel; the audience is existing subscribers.
-- **Enablement & assets:** Support/CS one-pager and FAQ ("why do picks differ from my rows?"); a 30-second demo using the prototype (https://pbjelm.github.io/pm-final-project/04-roadmap/spotlight-prototype.html); a curator guide for picking titles; notice to Support about known playback issues (BUG-1042).
+- **Enablement & assets:** Support/CS one-pager and FAQ ("why do picks differ from my rows?"). A 30-second demo using the prototype. A curator guide for picking titles. A heads-up to Support about known playback issues (BUG-1042). No paid channel, because the audience is existing subscribers.
 
 ### Make it executable
 
-- **Ownership:** named people, not roles. Suggested split: PM (you) for plan and metrics; engineering lead for rail, flag and tracking; designer for callout and assets; content lead for weekly curation; support lead for the FAQ. [Fill in real names.]
-- **Budget & resource gaps:** no paid spend. Gaps: a named curator, since someone must own weekly picks, and the guardrail dashboard, which sits in Should.
-- **Timeline:** Phase 1 beta, weeks 1-3: 50/50 holdout, internal and support readiness. Phase 2 launch moment: roll out to 100% of Casual Browsers with release notes, email and callout, once guardrails hold. Phase 3 post-launch, weeks 4-8: monitor and refresh picks weekly.
+- **Ownership:** [Your name] for the plan and metrics. [Eng lead name] for the rail, flag and tracking. [Designer name] for the callout and assets. [Content lead name] for weekly curation. [Support lead name] for the FAQ. (Replace the brackets with real people; the template asks for individuals, not roles.)
+- **Budget & resource gaps:** No paid spend. Gaps are a named curator, because someone must own weekly picks, and the guardrail dashboard, which sits in Should.
+- **Timeline:** Phase 1, beta, weeks 1-3: 50/50 holdout, with internal and support readiness. Phase 2, launch moment: roll out to 100% of Casual Browsers with release notes, email and callout, once guardrails hold. Phase 3, post-launch, weeks 4-8: monitor and refresh picks weekly.
 
 ### Define how you'll know it worked
 
-- **Success metrics:** share of visits that start playing, 29% -> 35%; rail click-to-play rate; Month 1 retention +5 pts as the lagging metric.
-- **Bad signal to watch for:** high rail impressions but low rail plays means the picks or the message are off. Play starts up while Power User sessions or search-to-play (34%) drop means the rail is hurting other users.
-- **Most likely post-launch decision:** iterate. Double down if lift is >= +3 pts with guardrails held; iterate on picks or placement if +1 to +3; deprioritize if no lift.
+- **Success metrics:** Share of visits that start playing (29% -> 35%). Rail click-to-play rate. Month 1 retention, +5 pts as the lagging metric.
+- **Bad signal to watch for:** High rail impressions but low rail plays, which means the picks or the message are off. Or play starts rise while Power User sessions (4.8x) or search-to-play (34%) drop, which means the rail is hurting other users.
+- **Most likely post-launch decision:** Iterate. Double down if play starts rise by >= +3 pts with guardrails held. Iterate on picks or placement if the lift is +1 to +3. Deprioritize if there's no lift.
 
 _____
 
