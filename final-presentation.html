@@ -63,7 +63,7 @@ th{text-align:left;font-size:.7em;letter-spacing:.12em;text-transform:uppercase;
 td{padding:.65em .7em;border-top:1px solid var(--soft);font-weight:600}
 td:first-child{font-weight:800}
 .foot{margin-top:1vh;font-size:clamp(12px,1.2vw,16px);color:var(--mut);font-weight:600}
-#bar{position:fixed;left:0;right:0;bottom:0;height:6px;background:rgba(128,128,128,.3);z-index:5}
+#vo{position:fixed;left:18px;bottom:14px;z-index:6;display:flex;align-items:center;gap:6px;background:#0b2a4a;color:#fff;border-radius:999px;padding:5px 12px 5px 6px;font-size:12px;font-weight:700;max-width:calc(100vw - 190px)}#vo button{border:0;border-radius:999px;background:#FFDB00;color:#0b2a4a;font-weight:900;font-size:13px;height:34px;padding:0 12px;cursor:pointer}#vo button:disabled{opacity:.4;cursor:default}#vo label{display:flex;align-items:center;gap:4px}#vo select{max-width:120px;font-size:12px}#vo small{opacity:.75;font-weight:600}#bar{position:fixed;left:0;right:0;bottom:0;height:6px;background:rgba(128,128,128,.3);z-index:5}
 #prog{height:100%;width:0;background:var(--yellow);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:width .3s}
 #nav{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;z-index:5;background:#0b2a4a;border-radius:999px;padding:5px 8px;font-size:13px;color:#fff;font-weight:700}
 #nav button{width:34px;height:34px;border-radius:50%;border:0;background:var(--yellow);color:#0b2a4a;font-size:16px;font-weight:900;cursor:pointer}
@@ -71,19 +71,19 @@ td:first-child{font-weight:800}
 @media print{
 @page{size:landscape;margin:0}
 html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#bar,#nav{display:none}#deck{position:static}
+#bar,#nav,#vo{display:none}#deck{position:static}
 .slide{position:relative;opacity:1;visibility:visible;transform:none;overflow:visible;height:100vh;break-after:page;page-break-after:always;padding:5vh 6vw}
 .inner{min-height:0;height:100%}}
 </style></head><body>
 <div id="deck">
 
-<section class="slide t-navy"><div class="inner hero">
+<section data-say="StreamLine, by Petter Bjelm. Product Management Foundations, final project. Next." class="slide t-navy"><div class="inner hero">
 <span class="kick">Product Management Foundations &middot; Final Project</span>
 <h1>StreamLine</h1><p class="who">Petter Bjelm</p>
 <a class="cta" href="https://github.com/PBjelm/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a>
 </div></section>
 
-<section class="slide t-blue"><div class="inner">
+<section data-say="One product carried through every stage of the product development life cycle, one deliverable per module. Next." class="slide t-blue"><div class="inner">
 <span class="kick">The product</span>
 <h2>From problem to launch</h2>
 <p class="sub">One product carried through every stage of the product development life cycle, one deliverable per module.</p>
@@ -96,7 +96,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="mod"><b>5 &middot; Module 6</b><span>GTM Launch Plan &amp; Success Dashboard</span></div>
 </div></div></section>
 
-<section class="slide t-yellow"><div class="inner">
+<section data-say="In 12 months we'll still own the biggest library and lose the viewers who decide what's worth watching. The chosen scenario is StreamLine Spotlight, B2C. If we do nothing for 12 months, the 15,000-title library will become a cost, not an advantage. Next." class="slide t-yellow"><div class="inner">
 <span class="kick">Module 1 &middot; The strategic crisis</span>
 <p class="quote">In 12 months we'll still own the biggest library and lose the viewers who decide what's worth watching.</p>
 <div class="grid g2">
@@ -104,7 +104,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><div class="lb">If we do nothing for 12 months</div><p>The 15,000-title library will become a cost, not an advantage.</p></div>
 </div></div></section>
 
-<section class="slide t-blue"><div class="inner">
+<section data-say="The user is currently forced to leave StreamLine to choose what to watch on StreamLine, using Letterboxd, Reddit or a curated competitor. We must stop losing our most valuable viewers by fixing the moment when choosing a film takes longer than watching one. Next." class="slide t-blue"><div class="inner">
 <span class="kick">Module 1 &middot; Moment of misery &amp; problem hook</span>
 <h2>Choosing a film takes <em>longer than watching one.</em></h2>
 <div class="grid g2">
@@ -112,13 +112,13 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><div class="lb">Problem hook</div><p>We must stop losing our most valuable viewers by fixing the moment when choosing a film takes longer than watching one.</p></div>
 </div></div></section>
 
-<section class="slide t-white"><div class="inner">
+<section data-say="For film lovers who no longer trust us to pick, Spotlight offers a small weekly selection from named curators, right on the home screen. It has to launch now, because every month these viewers spend finding films elsewhere makes that habit harder to win back. Next." class="slide t-white"><div class="inner">
 <span class="kick">Module 1 &middot; Value proposition</span>
 <h2>Spotlight: a small weekly selection from <em>named curators.</em></h2>
 <div class="card"><p>For film lovers who no longer trust us to pick, Spotlight offers a small weekly selection from named curators, right on the home screen. It has to launch now, because every month these viewers spend finding films elsewhere makes that habit harder to win back.</p></div>
 </div></section>
 
-<section class="slide t-navy"><div class="inner">
+<section data-say="Five steps. Open StreamLine on an evening set aside for watching. Scroll rows that repeat the same titles. Find no reason to pick one title now. Close the app without playing anything, or rewatch a familiar title. Then watch something on YouTube or a DVD, or, over time, move to a curated competitor. Tom said: the quality of my evenings went down. 7 of 12 inputs show discovery fatigue. Next." class="slide t-navy"><div class="inner">
 <span class="kick">Module 2 &middot; Journey map</span>
 <h2>Five steps from open to <em>leave.</em></h2>
 <div class="steps">
@@ -133,7 +133,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><div class="lb">Synthesis</div><p>7 of 12 inputs show discovery fatigue.</p></div>
 </div></div></section>
 
-<section class="slide t-blue"><div class="inner">
+<section data-say="Only 29% of homepage visitors start playing, so 59% of browsers never do. Search-to-play fell from 41% to 34%, and 30 plus minute sessions fell from 19% to 11%. Spotlight cohorts retain 74 to 79% at Month 1, versus 63 to 68% for full-library cohorts. Casual Browsers' churn fell 14 points when exposed to Spotlight. Next." class="slide t-blue"><div class="inner">
 <span class="kick">Module 3 &middot; Funnel data</span>
 <h2>Most visitors <em>never start playing.</em></h2>
 <div class="grid g4">
@@ -145,7 +145,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <p class="sub">Casual Browsers' churn fell 14 points when exposed to Spotlight.</p>
 </div></section>
 
-<section class="slide t-yellow"><div class="inner">
+<section data-say="We believe that a curated Spotlight selection for Casual Browsers will lift play starts by 20%, from 29% to 35%, within 8 weeks, while protecting Power User retention and search-to-play. The north-star is Month 1 retention, plus 5 points versus holdout. Guardrail: Power Users stay at 4.8x sessions per week, and search-to-play stays at 34% or above. The decision window is 8 weeks. Next." class="slide t-yellow"><div class="inner">
 <span class="kick">Module 3 &middot; Hypothesis</span>
 <h2>We believe a curated Spotlight lifts play starts by <em>20%.</em></h2>
 <div class="card"><p>We believe that a curated Spotlight selection for Casual Browsers will lift play starts by 20% (29% -&gt; 35%) within 8 weeks, while protecting Power User retention and search-to-play.</p></div>
@@ -157,7 +157,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <p class="foot">Decision window: 8 weeks or 2 full monthly cohorts, using a randomized holdout.</p>
 </div></section>
 
-<section class="slide t-navy"><div class="inner">
+<section data-say="Roadmap, with a team of 2 engineers and 1 designer. Now, in a 3-week sprint: A1, Spotlight Curated Rail. Next, in the following 1 to 2 sprints: A2, the Why You'll Love This label. Later, in the backlog: A3, Hidden Gem Badge, and A6, Spotlight Digest Email. Six features are cut: A4, A5, A7, A8, A9 and A10. Next." class="slide t-navy"><div class="inner">
 <span class="kick">Module 4 &middot; Roadmap</span>
 <h2>One thing <em>Now.</em> Six things cut.</h2>
 <p class="foot" style="margin:0">Team: 2 engineers + 1 designer</p>
@@ -171,7 +171,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <p class="sub">A1 replaces the repeating rows (UXR-02, BUG-1091) on the home screen and goes straight at play starts.</p>
 </div></section>
 
-<section class="slide t-blue"><div class="inner">
+<section data-say="An A/B test. Control is the current Home screen. The variant adds the Spotlight rail as the first row, with 10 to 12 hand-picked titles and one-tap play. Baseline is 29%. Minimum detectable effect is plus 3 points. About 3,700 visits per arm. 14 days, split 50/50, randomised by user. Next." class="slide t-blue"><div class="inner">
 <span class="kick">Module 5 &middot; Experimentation plan</span>
 <h2>A/B test: Spotlight rail vs. <em>current Home.</em></h2>
 <div class="vs">
@@ -185,7 +185,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><div class="num">14<small> days</small></div><div class="cap">50/50, randomised by user; 2 full weekly cycles</div></div>
 </div></div></section>
 
-<section class="slide t-white"><div class="inner">
+<section data-say="The decision rule. Ship at plus 3 points or more, at p below 0.05, with search-to-play not below 34% and Power User sessions at about 4.6x or more. Iterate if positive but below the minimum detectable effect. Kill if there is no improvement or it is negative. Next." class="slide t-white"><div class="inner">
 <span class="kick">Module 5 &middot; Decision rule</span>
 <h2>Ship, iterate or <em>kill.</em></h2>
 <div class="rule">
@@ -196,7 +196,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <p class="foot">Guardrail: Power Users' sessions/week stay at 4.8x (investigate if it drops by more than 0.2); search-to-play &gt;= 34%.</p>
 </div></section>
 
-<section class="slide t-navy"><div class="inner">
+<section data-say="The goal is engagement, a release with light go-to-market. The target audience is Casual Browsers, 37% of the base. Launch tier M, targeted. No paid spend. Channel one, the in-app Spotlight rail. Channel two, one email or push saying tonight's picks, chosen by people. Channel three, release notes and a short editorial post. Next." class="slide t-navy"><div class="inner">
 <span class="kick">Module 6 &middot; GTM launch plan</span>
 <h2>Goal: <em>Engagement.</em> A release with light go-to-market.</h2>
 <div class="grid g3">
@@ -210,7 +210,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><div class="lb">Channel 3 (earned)</div><p>Release notes and a short editorial post about how the picks are chosen.</p></div>
 </div></div></section>
 
-<section class="slide t-yellow"><div class="inner">
+<section data-say="Phase 1, beta, weeks 1 to 3, with a 50/50 holdout. Phase 2, launch moment, roll out to 100% of Casual Browsers once guardrails hold. Phase 3, post-launch, weeks 4 to 8, monitor and refresh picks weekly. The dashboard tracks the share of visits that start playing, 29% to 35%, and Month 1 retention, plus 5 points, with guardrails at 4.8x and 34%. Next." class="slide t-yellow"><div class="inner">
 <span class="kick">Module 6 &middot; Timeline &amp; dashboard</span>
 <h2>Beta, launch, <em>monitor.</em></h2>
 <div class="tl">
@@ -228,7 +228,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 </table>
 </div></section>
 
-<section class="slide t-blue"><div class="inner">
+<section data-say="Individual insights. Friction points: it became more about copy pasting the right things in the right place. Aha moment: we should have something similar as a product pipeline that is IKEA tailored, to connect higher goals and objectives. Key learnings: we are in general not amazing at this. Next." class="slide t-blue"><div class="inner">
 <span class="kick">Module 6</span>
 <h2>Individual Insights</h2>
 <p class="sub">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
@@ -242,6 +242,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 
 </div>
 <div id="bar"><div id="prog"></div></div>
+<div id="vo" role="group" aria-label="Voiceover"><button id="vplay">&#9654; Narrate</button><button id="vstop" aria-label="Stop narration">&#9632; Stop</button><label><input type="checkbox" id="vauto"> Auto-read</label><select id="vvoice" aria-label="Voice"></select><small id="vmsg">Browser voice; quality varies by browser/OS</small></div>
 <nav id="nav"><button id="prev" aria-label="Previous">&larr;</button><span id="ctr"></span><button id="next" aria-label="Next">&rarr;</button></nav>
 <script>
 (function(){var s=[].slice.call(document.querySelectorAll('.slide')),i=0,c=document.getElementById('ctr'),p=document.getElementById('prog');
@@ -251,4 +252,21 @@ document.addEventListener('keydown',function(e){var k=e.key;if(k=='ArrowRight'||
 var x=null;document.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60)go(i+(d<0?1:-1));x=null});
 go((parseInt(location.hash.slice(1))||1)-1)})();
+
+(function(){var ss=window.speechSynthesis,sl=[].slice.call(document.querySelectorAll('.slide')),pl=document.getElementById('vplay'),st=document.getElementById('vstop'),au=document.getElementById('vauto'),vs=document.getElementById('vvoice'),ms=document.getElementById('vmsg'),state='idle',tok=0;
+if(!ss||!window.SpeechSynthesisUtterance){[pl,st,au,vs].forEach(function(e){e.disabled=true});ms.textContent='Narration unavailable: this browser has no speech synthesis';return}
+function cur(){for(var k=0;k<sl.length;k++)if(sl[k].classList.contains('active'))return sl[k];return sl[0]}
+function voices(){var v=ss.getVoices();vs.innerHTML='';v.forEach(function(x,k){var o=document.createElement('option');o.value=k;o.textContent=x.name+' ('+x.lang+')';if(x.lang&&x.lang.indexOf('en')==0&&!vs.querySelector('[selected]')&&!vs.dataset.p){o.selected=true;vs.dataset.p=1}vs.appendChild(o)});ms.textContent=v.length?'Browser voice; quality varies by browser/OS':'No voices found; availability depends on your browser/OS'}
+voices();if(ss.onvoiceschanged!==undefined)ss.onvoiceschanged=voices;
+function ui(){pl.innerHTML=state=='speaking'?'&#10074;&#10074; Pause':state=='paused'?'&#9654; Resume':'&#9654; Narrate';st.disabled=state=='idle'}
+function stop(){tok++;ss.cancel();state='idle';ui()}
+function speak(){stop();var my=tok,u=new SpeechSynthesisUtterance(cur().getAttribute('data-say')),v=ss.getVoices()[vs.value];if(v){u.voice=v;u.lang=v.lang}else u.lang='en';u.rate=.95;
+u.onend=function(){if(my==tok){state='idle';ui()}};u.onerror=function(){if(my==tok){state='idle';ui()}};state='speaking';ui();setTimeout(function(){if(my==tok)ss.speak(u)},80)}
+pl.onclick=function(){if(state=='speaking'){ss.pause();state='paused';ui()}else if(state=='paused'){ss.resume();state='speaking';ui()}else speak()};
+st.onclick=stop;
+var last=sl.indexOf?sl.indexOf(cur()):0;
+new MutationObserver(function(){var c=cur(),i=sl.indexOf(c);if(i!=last){last=i;stop();if(au.checked)speak()}}).observe(document.getElementById('deck'),{subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',function(e){if(e.key=='n'||e.key=='N'){pl.click()}else if(e.key=='Escape')stop()});
+window.addEventListener('beforeunload',function(){ss.cancel()});
+})();
 </script></body></html>
