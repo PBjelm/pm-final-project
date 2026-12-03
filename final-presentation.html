@@ -242,7 +242,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 
 </div>
 <div id="bar"><div id="prog"></div></div>
-<div id="vo" role="group" aria-label="Voiceover"><button id="vplay">&#9654; Narrate</button><button id="vstop" aria-label="Stop narration">&#9632; Stop</button><label><input type="checkbox" id="vauto"> Auto-read</label><select id="vvoice" aria-label="Voice"></select><small id="vmsg">Browser voice; quality varies by browser/OS</small></div>
+<div id="vo" role="group" aria-label="Voiceover"><button id="vplay">&#9654; Narrate</button><button id="vstop" aria-label="Stop narration">&#9632; Stop</button><label><input type="checkbox" id="vauto"> Auto-read</label><small id="vmsg">ElevenLabs voice (Bella)</small></div>
 <nav id="nav"><button id="prev" aria-label="Previous">&larr;</button><span id="ctr"></span><button id="next" aria-label="Next">&rarr;</button></nav>
 <script>
 (function(){var s=[].slice.call(document.querySelectorAll('.slide')),i=0,c=document.getElementById('ctr'),p=document.getElementById('prog');
@@ -253,20 +253,17 @@ var x=null;document.addEventListener('touchstart',function(e){x=e.touches[0].cli
 document.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60)go(i+(d<0?1:-1));x=null});
 go((parseInt(location.hash.slice(1))||1)-1)})();
 
-(function(){var ss=window.speechSynthesis,sl=[].slice.call(document.querySelectorAll('.slide')),pl=document.getElementById('vplay'),st=document.getElementById('vstop'),au=document.getElementById('vauto'),vs=document.getElementById('vvoice'),ms=document.getElementById('vmsg'),state='idle',tok=0;
-if(!ss||!window.SpeechSynthesisUtterance){[pl,st,au,vs].forEach(function(e){e.disabled=true});ms.textContent='Narration unavailable: this browser has no speech synthesis';return}
+(function(){var sl=[].slice.call(document.querySelectorAll('.slide')),pl=document.getElementById('vplay'),st=document.getElementById('vstop'),au=document.getElementById('vauto'),ms=document.getElementById('vmsg'),state='idle',tok=0,a=null;
 function cur(){for(var k=0;k<sl.length;k++)if(sl[k].classList.contains('active'))return sl[k];return sl[0]}
-function voices(){var v=ss.getVoices();vs.innerHTML='';v.forEach(function(x,k){var o=document.createElement('option');o.value=k;o.textContent=x.name+' ('+x.lang+')';if(x.lang&&x.lang.indexOf('en')==0&&!vs.querySelector('[selected]')&&!vs.dataset.p){o.selected=true;vs.dataset.p=1}vs.appendChild(o)});ms.textContent=v.length?'Browser voice; quality varies by browser/OS':'No voices found; availability depends on your browser/OS'}
-voices();if(ss.onvoiceschanged!==undefined)ss.onvoiceschanged=voices;
+function src(){var n=sl.indexOf(cur())+1;return 'voiceover/slide-'+(n<10?'0':'')+n+'.mp3'}
 function ui(){pl.innerHTML=state=='speaking'?'&#10074;&#10074; Pause':state=='paused'?'&#9654; Resume':'&#9654; Narrate';st.disabled=state=='idle'}
-function stop(){tok++;ss.cancel();state='idle';ui()}
-function speak(){stop();var my=tok,u=new SpeechSynthesisUtterance(cur().getAttribute('data-say')),v=ss.getVoices()[vs.value];if(v){u.voice=v;u.lang=v.lang}else u.lang='en';u.rate=.95;
-u.onend=function(){if(my==tok){state='idle';ui()}};u.onerror=function(){if(my==tok){state='idle';ui()}};state='speaking';ui();setTimeout(function(){if(my==tok)ss.speak(u)},80)}
-pl.onclick=function(){if(state=='speaking'){ss.pause();state='paused';ui()}else if(state=='paused'){ss.resume();state='speaking';ui()}else speak()};
+function stop(){tok++;if(a){a.onended=a.onerror=null;a.pause();a=null}state='idle';ui()}
+function speak(){stop();var my=tok;a=new Audio(src());a.onended=function(){if(my==tok){a=null;state='idle';ui()}};a.onerror=function(){if(my==tok){a=null;state='idle';ui();ms.textContent='Voiceover audio could not be loaded'}};state='speaking';ui();var r=a.play();if(r&&r.catch)r.catch(function(){if(my==tok){a=null;state='idle';ui()}})}
+pl.onclick=function(){if(state=='speaking'){a.pause();state='paused';ui()}else if(state=='paused'){a.play();state='speaking';ui()}else speak()};
 st.onclick=stop;
-var last=sl.indexOf?sl.indexOf(cur()):0;
-new MutationObserver(function(){var c=cur(),i=sl.indexOf(c);if(i!=last){last=i;stop();if(au.checked)speak()}}).observe(document.getElementById('deck'),{subtree:true,attributes:true,attributeFilter:['class']});
+var last=sl.indexOf(cur());
+new MutationObserver(function(){var i=sl.indexOf(cur());if(i!=last){last=i;stop();if(au.checked)speak()}}).observe(document.getElementById('deck'),{subtree:true,attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',function(e){if(e.key=='n'||e.key=='N'){pl.click()}else if(e.key=='Escape')stop()});
-window.addEventListener('beforeunload',function(){ss.cancel()});
+window.addEventListener('beforeunload',stop);
 })();
 </script></body></html>
