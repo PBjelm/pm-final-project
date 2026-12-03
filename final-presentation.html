@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamLine, Product Management Foundations Final Project</title>
+<style>
+:root{--blue:#0058A3;--navy:#07162C;--yellow:#FFDB00;--white:#fff;--green:#34d399}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;line-height:1.35;background:var(--navy);color:#fff}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:5vh 6vw 9vh;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s,transform .45s,visibility .45s;--bg:var(--navy);--fg:#fff;--ac:var(--yellow);--soft:rgba(255,255,255,.1);--mut:rgba(255,255,255,.78);background:var(--bg);color:var(--fg)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.t-blue{--bg:var(--blue);--ac:var(--yellow)}
+.t-yellow{--bg:var(--yellow);--fg:#0b2a4a;--ac:var(--blue);--soft:rgba(0,40,90,.1);--mut:rgba(11,42,74,.8)}
+.t-white{--bg:#fff;--fg:#0b2a4a;--ac:var(--blue);--soft:rgba(0,88,163,.08);--mut:rgba(11,42,74,.8)}
+.inner{max-width:1280px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:2.2vh}
+.kick{display:inline-block;align-self:flex-start;font-weight:900;font-size:clamp(11px,1.1vw,15px);letter-spacing:.18em;text-transform:uppercase;background:var(--ac);color:var(--bg);padding:.5em 1.1em;border-radius:999px}
+.t-yellow .kick,.t-white .kick{color:#fff}
+.t-white .kick{background:var(--blue)}
+h1,h2,p{margin:0}
+h2{font-size:clamp(30px,5vw,68px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--ac)}
+.sub{font-size:clamp(16px,1.9vw,26px);color:var(--mut);max-width:60ch}
+.hero{text-align:center;align-items:center}
+.hero h1{font-size:clamp(56px,13vw,170px);font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--yellow)}
+.hero .who{font-size:clamp(18px,2.4vw,32px);font-weight:700}
+.cta{display:inline-block;background:var(--yellow);color:#0b2a4a;text-decoration:none;padding:.8em 1.8em;border-radius:999px;font-weight:900;font-size:clamp(14px,1.4vw,18px)}
+a{color:inherit}
+.grid{display:grid;gap:clamp(10px,1.6vw,22px)}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--soft);border-radius:20px;padding:clamp(14px,2vw,28px);border-top:6px solid var(--ac)}
+.card .lb{font-weight:900;font-size:clamp(11px,1.05vw,14px);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:.5em}
+.t-blue .card .lb{color:var(--yellow)}
+.card p,.card li{font-size:clamp(15px,1.6vw,22px);font-weight:600}
+.inner>*{min-width:0;max-width:100%}.grid>*{min-width:0}.num{font-size:clamp(34px,5.4vw,80px);font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--ac)}
+.g4 .num{font-size:clamp(28px,3.9vw,56px);white-space:nowrap}.num small{font-size:.4em;letter-spacing:0}
+.cap{font-size:clamp(13px,1.4vw,19px);font-weight:600;color:var(--mut);margin-top:.4em}
+.quote{font-size:clamp(24px,4vw,56px);font-weight:900;line-height:1.12;letter-spacing:-.015em}
+.quote::before{content:"\201C";color:var(--ac)}.quote::after{content:"\201D";color:var(--ac)}
+.pill{display:inline-block;background:var(--ac);color:var(--bg);font-weight:900;border-radius:999px;padding:.25em .8em;font-size:clamp(12px,1.2vw,16px)}
+.t-yellow .pill,.t-white .pill{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.2vw,16px);counter-reset:s}
+.step{background:var(--soft);border-radius:18px;padding:clamp(12px,1.5vw,20px);font-size:clamp(13px,1.35vw,19px);font-weight:600;position:relative;counter-increment:s}
+.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:2em;height:2em;border-radius:50%;background:var(--ac);color:var(--bg);font-weight:900;margin-bottom:.6em}
+.t-yellow .step::before{color:#fff}
+.step.hot{outline:4px solid var(--yellow);background:rgba(255,219,0,.15)}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,18px)}
+.mod{background:rgba(255,255,255,.12);border-radius:18px;padding:clamp(12px,1.6vw,22px)}
+.mod b{display:block;font-size:clamp(11px,1.1vw,14px);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:.3em}
+.mod span{font-size:clamp(15px,1.7vw,24px);font-weight:800;line-height:1.15}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);align-items:start}
+.col{background:var(--soft);border-radius:18px;padding:clamp(10px,1.3vw,18px)}
+.col h3{margin:0 0 .6em;font-size:clamp(14px,1.5vw,20px);font-weight:900;color:var(--ac)}
+.col h3 small{display:block;font-size:.65em;color:var(--mut);font-weight:700}
+.it{overflow-wrap:anywhere;background:var(--bg);border-radius:12px;padding:.55em .8em;margin-bottom:.5em;font-size:clamp(12px,1.25vw,17px);font-weight:700}
+.it i{display:block;font-style:normal;font-weight:600;color:var(--mut);font-size:.85em}
+.cut{grid-column:span 1}.cut .it{opacity:.85;padding:.35em .7em;margin-bottom:.35em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,22px)}
+.vs .card:last-child{border-top-color:var(--yellow);background:rgba(255,219,0,.14)}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,22px)}
+.rule .card:nth-child(1){border-top-color:#2fbf7f}.rule .card:nth-child(2){border-top-color:var(--yellow)}.rule .card:nth-child(3){border-top-color:#ff6b6b}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,22px)}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.45vw,20px)}
+th{text-align:left;font-size:.7em;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);padding:.5em .7em}
+td{padding:.65em .7em;border-top:1px solid var(--soft);font-weight:600}
+td:first-child{font-weight:800}
+.foot{margin-top:1vh;font-size:clamp(12px,1.2vw,16px);color:var(--mut);font-weight:600}
+#bar{position:fixed;left:0;right:0;bottom:0;height:6px;background:rgba(128,128,128,.3);z-index:5}
+#prog{height:100%;width:0;background:var(--yellow);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:width .3s}
+#nav{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;z-index:5;background:#0b2a4a;border-radius:999px;padding:5px 8px;font-size:13px;color:#fff;font-weight:700}
+#nav button{width:34px;height:34px;border-radius:50%;border:0;background:var(--yellow);color:#0b2a4a;font-size:16px;font-weight:900;cursor:pointer}
+@media(max-width:820px){.g2,.g3,.g4,.g6,.mods,.steps,.kan,.vs,.rule,.tl{grid-template-columns:1fr}}
+@media print{
+@page{size:landscape;margin:0}
+html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#bar,#nav{display:none}#deck{position:static}
+.slide{position:relative;opacity:1;visibility:visible;transform:none;overflow:visible;height:100vh;break-after:page;page-break-after:always;padding:5vh 6vw}
+.inner{min-height:0;height:100%}}
+</style></head><body>
+<div id="deck">
+
+<section class="slide t-navy"><div class="inner hero">
+<span class="kick">Product Management Foundations &middot; Final Project</span>
+<h1>StreamLine</h1><p class="who">Petter Bjelm</p>
+<a class="cta" href="https://github.com/PBjelm/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a>
+</div></section>
+
+<section class="slide t-blue"><div class="inner">
+<span class="kick">The product</span>
+<h2>From problem to launch</h2>
+<p class="sub">One product carried through every stage of the product development life cycle, one deliverable per module.</p>
+<div class="mods">
+<div class="mod"><b>1 &middot; Module 1</b><span>Problem Hook &amp; Value Proposition</span></div>
+<div class="mod"><b>2 &middot; Module 2</b><span>Competitive Analysis &amp; Journey Map</span></div>
+<div class="mod"><b>1 &middot; Module 3</b><span>Data-Backed Hypothesis</span></div>
+<div class="mod"><b>3 &middot; Module 4</b><span>Roadmap, PRD &amp; Prototype</span></div>
+<div class="mod"><b>4 &middot; Module 5</b><span>Experimentation Plan</span></div>
+<div class="mod"><b>5 &middot; Module 6</b><span>GTM Launch Plan &amp; Success Dashboard</span></div>
+</div></div></section>
+
+<section class="slide t-yellow"><div class="inner">
+<span class="kick">Module 1 &middot; The strategic crisis</span>
+<p class="quote">In 12 months we'll still own the biggest library and lose the viewers who decide what's worth watching.</p>
+<div class="grid g2">
+<div class="card"><div class="lb">Chosen scenario</div><p>_StreamLine Spotlight (B2C)</p></div>
+<div class="card"><div class="lb">If we do nothing for 12 months</div><p>The 15,000-title library will become a cost, not an advantage.</p></div>
+</div></div></section>
+
+<section class="slide t-blue"><div class="inner">
+<span class="kick">Module 1 &middot; Moment of misery &amp; problem hook</span>
+<h2>Choosing a film takes <em>longer than watching one.</em></h2>
+<div class="grid g2">
+<div class="card"><div class="lb">The moment of misery</div><p>The user is currently forced to leave StreamLine to choose what to watch on StreamLine, using Letterboxd, Reddit or a curated competitor.</p></div>
+<div class="card"><div class="lb">Problem hook</div><p>We must stop losing our most valuable viewers by fixing the moment when choosing a film takes longer than watching one.</p></div>
+</div></div></section>
+
+<section class="slide t-white"><div class="inner">
+<span class="kick">Module 1 &middot; Value proposition</span>
+<h2>Spotlight: a small weekly selection from <em>named curators.</em></h2>
+<div class="card"><p>For film lovers who no longer trust us to pick, Spotlight offers a small weekly selection from named curators, right on the home screen. It has to launch now, because every month these viewers spend finding films elsewhere makes that habit harder to win back.</p></div>
+</div></section>
+
+<section class="slide t-navy"><div class="inner">
+<span class="kick">Module 2 &middot; Journey map</span>
+<h2>Five steps from open to <em>leave.</em></h2>
+<div class="steps">
+<div class="step">Open StreamLine on an evening set aside for watching.</div>
+<div class="step">Scroll rows that repeat the same titles (UXR-02, BUG-1091).</div>
+<div class="step hot">Find no reason to pick one title now.</div>
+<div class="step hot">Close the app without playing anything, or rewatch a familiar title (UXR-01, 03, 08).</div>
+<div class="step">Watch something on YouTube or a DVD, or, over time, move to a curated competitor (UXR-04).</div>
+</div>
+<div class="grid g2">
+<div class="card"><div class="lb">Evidence</div><p>Tom (UXR-04): "the quality of my evenings went down". He is the one participant linking this to cancelling.</p></div>
+<div class="card"><div class="lb">Synthesis</div><p>7 of 12 inputs show discovery fatigue.</p></div>
+</div></div></section>
+
+<section class="slide t-blue"><div class="inner">
+<span class="kick">Module 3 &middot; Funnel data</span>
+<h2>Most visitors <em>never start playing.</em></h2>
+<div class="grid g4">
+<div class="card"><div class="num">29%</div><div class="cap">of homepage visitors start playing, so 59% of browsers (71% -&gt; 29%) never do</div></div>
+<div class="card"><div class="num">41<small>%</small>&rarr;34<small>%</small></div><div class="cap">Search-to-play fell</div></div>
+<div class="card"><div class="num">19<small>%</small>&rarr;11<small>%</small></div><div class="cap">30+ minute sessions fell</div></div>
+<div class="card"><div class="num">74&ndash;79<small>%</small></div><div class="cap">Spotlight cohorts retain at Month 1 vs 63 to 68% for full-library cohorts</div></div>
+</div>
+<p class="sub">Casual Browsers' churn fell 14 points when exposed to Spotlight.</p>
+</div></section>
+
+<section class="slide t-yellow"><div class="inner">
+<span class="kick">Module 3 &middot; Hypothesis</span>
+<h2>We believe a curated Spotlight lifts play starts by <em>20%.</em></h2>
+<div class="card"><p>We believe that a curated Spotlight selection for Casual Browsers will lift play starts by 20% (29% -&gt; 35%) within 8 weeks, while protecting Power User retention and search-to-play.</p></div>
+<div class="grid g3">
+<div class="card"><div class="lb">North-star</div><p>Month 1 subscriber retention (Casual Browsers): +5 pts vs holdout (baseline 63-68% for full-library cohorts)</p></div>
+<div class="card"><div class="lb">Leading indicator</div><p>Share of visits that start playing: 29% -&gt; 35% (+20% relative) within 8 weeks</p></div>
+<div class="card"><div class="lb">Guardrail</div><p>Power Users stay at 4.8x sessions/week; search-to-play stays &gt;= 34%</p></div>
+</div>
+<p class="foot">Decision window: 8 weeks or 2 full monthly cohorts, using a randomized holdout.</p>
+</div></section>
+
+<section class="slide t-navy"><div class="inner">
+<span class="kick">Module 4 &middot; Roadmap</span>
+<h2>One thing <em>Now.</em> Six things cut.</h2>
+<p class="foot" style="margin:0">Team: 2 engineers + 1 designer</p>
+<div class="kan">
+<div class="col" style="--ac:var(--yellow)"><h3>NOW<small>3-week sprint</small></h3><div class="it">A1 Spotlight Curated Rail<i>Value 5 &middot; Effort 2 &middot; Quick Win</i></div></div>
+<div class="col" style="--ac:#60a5fa"><h3>NEXT<small>following 1-2 sprints</small></h3><div class="it">A2 'Why You'll Love This' Label<i>Value 4 &middot; Effort 3 &middot; Major Project</i></div></div>
+<div class="col" style="--ac:#34d399"><h3>LATER<small>backlog</small></h3><div class="it">A3 Hidden Gem Badge<i>Value 2 &middot; Effort 1 &middot; Fill-In</i></div><div class="it">A6 Spotlight Digest Email<i>Value 2 &middot; Effort 2 &middot; Fill-In</i></div></div>
+<div class="col cut" style="--ac:#ff8a8a"><h3>&#9986; Cut List</h3>
+<div class="it">A4 Mood-Based Entry Point<i>3 &middot; 3</i></div><div class="it">A5 Personalized Spotlight Queue<i>3 &middot; 5</i></div><div class="it">A7 Curator Profiles<i>2 &middot; 3</i></div><div class="it">A8 Watch Party (Spotlight)<i>1 &middot; 5</i></div><div class="it">A9 Advanced Filter Engine<i>2 &middot; 3</i></div><div class="it">A10 Offline Download (Spotlight)<i>1 &middot; 4</i></div></div>
+</div>
+<p class="sub">A1 replaces the repeating rows (UXR-02, BUG-1091) on the home screen and goes straight at play starts.</p>
+</div></section>
+
+<section class="slide t-blue"><div class="inner">
+<span class="kick">Module 5 &middot; Experimentation plan</span>
+<h2>A/B test: Spotlight rail vs. <em>current Home.</em></h2>
+<div class="vs">
+<div class="card"><div class="lb">Control (A)</div><p>Current Home screen with the algorithmic rows only and no Spotlight rail.</p></div>
+<div class="card"><div class="lb">Variant (B)</div><p>The same Home with the Spotlight rail as the first row: 10-12 hand-picked titles, one-tap play.</p></div>
+</div>
+<div class="grid g4">
+<div class="card"><div class="num">29%</div><div class="cap">Baseline: share of visits that start playing</div></div>
+<div class="card"><div class="num">+3<small> pts</small></div><div class="cap">Minimum Detectable Effect (29% -&gt; 32%, about +10% relative)</div></div>
+<div class="card"><div class="num">3,700</div><div class="cap">About visits per arm (alpha 0.05, 80% power)</div></div>
+<div class="card"><div class="num">14<small> days</small></div><div class="cap">50/50, randomised by user; 2 full weekly cycles</div></div>
+</div></div></section>
+
+<section class="slide t-white"><div class="inner">
+<span class="kick">Module 5 &middot; Decision rule</span>
+<h2>Ship, iterate or <em>kill.</em></h2>
+<div class="rule">
+<div class="card"><div class="lb">Ship</div><p>&gt;= +3 points at p &lt; 0.05, search-to-play not below 34%, Power User sessions &gt;= about 4.6x.</p></div>
+<div class="card"><div class="lb">Iterate</div><p>Positive but below MDE.</p></div>
+<div class="card"><div class="lb">Kill</div><p>No improvement or negative.</p></div>
+</div>
+<p class="foot">Guardrail: Power Users' sessions/week stay at 4.8x (investigate if it drops by more than 0.2); search-to-play &gt;= 34%.</p>
+</div></section>
+
+<section class="slide t-navy"><div class="inner">
+<span class="kick">Module 6 &middot; GTM launch plan</span>
+<h2>Goal: <em>Engagement.</em> A release with light go-to-market.</h2>
+<div class="grid g3">
+<div class="card"><div class="lb">Target audience</div><p>Casual Browsers (37% of the base). Power Users (4.8x sessions/week) are excluded and protected by the guardrail.</p></div>
+<div class="card"><div class="lb">Launch tier</div><p>M (targeted). No paid channel, because the audience is existing subscribers.</p></div>
+<div class="card"><div class="lb">Budget</div><p>No paid spend. Gap: a named curator, because someone must own weekly picks.</p></div>
+</div>
+<div class="grid g3">
+<div class="card"><div class="lb">Channel 1 (owned)</div><p>The in-app Spotlight rail itself, plus a short first-visit callout.</p></div>
+<div class="card"><div class="lb">Channel 2 (owned)</div><p>One email or push to Casual Browsers saying "tonight's picks, chosen by people".</p></div>
+<div class="card"><div class="lb">Channel 3 (earned)</div><p>Release notes and a short editorial post about how the picks are chosen.</p></div>
+</div></div></section>
+
+<section class="slide t-yellow"><div class="inner">
+<span class="kick">Module 6 &middot; Timeline &amp; dashboard</span>
+<h2>Beta, launch, <em>monitor.</em></h2>
+<div class="tl">
+<div class="card"><div class="lb">Phase 1 &middot; Beta, weeks 1-3</div><p>50/50 holdout, with internal and support readiness.</p></div>
+<div class="card"><div class="lb">Phase 2 &middot; Launch moment</div><p>Roll out to 100% of Casual Browsers with release notes, email and callout, once guardrails hold.</p></div>
+<div class="card"><div class="lb">Phase 3 &middot; Post-launch, weeks 4-8</div><p>Monitor and refresh picks weekly.</p></div>
+</div>
+<table>
+<tr><th>KPI</th><th>Baseline</th><th>Target</th><th>Measurement window</th></tr>
+<tr><td>Share of visits that start playing</td><td>29%</td><td>35%</td><td>8 weeks</td></tr>
+<tr><td>Rail click-to-play rate</td><td>[to measure]</td><td>[set after beta]</td><td>Weeks 1-8</td></tr>
+<tr><td>Month 1 retention (lagging)</td><td>[to measure]</td><td>+5 pts</td><td>Month 1 after launch</td></tr>
+<tr><td>Guardrail: Power User sessions/week</td><td>4.8x</td><td>No drop (&gt;= 4.8x)</td><td>Weeks 1-8</td></tr>
+<tr><td>Guardrail: search-to-play</td><td>34%</td><td>No drop (&gt;= 34%)</td><td>Weeks 1-8</td></tr>
+</table>
+</div></section>
+
+<section class="slide t-blue"><div class="inner">
+<span class="kick">Module 6</span>
+<h2>Individual Insights</h2>
+<p class="sub">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
+<div class="grid g3">
+<div class="card"><div class="lb">Friction points</div><p>Time to be hones, it became more about copy pasting the right things in the right place.</p></div>
+<div class="card"><div class="lb">Aha moment</div><p>We should have something similar as a product pipeline that is IKEA taliored when it comes to connect higher goals and objectives.</p></div>
+<div class="card"><div class="lb">Key learnings</div><p>Where are in general not amasing at this.</p></div>
+</div>
+<p class="foot">Petter Bjelm &middot; Product Management Foundations &middot; Final Project</p>
+</div></section>
+
+</div>
+<div id="bar"><div id="prog"></div></div>
+<nav id="nav"><button id="prev" aria-label="Previous">&larr;</button><span id="ctr"></span><button id="next" aria-label="Next">&rarr;</button></nav>
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll('.slide')),i=0,c=document.getElementById('ctr'),p=document.getElementById('prog');
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,k){e.classList.toggle('active',k==i);if(k==i)e.scrollTop=0});c.textContent=(i+1)+' / '+s.length;p.style.width=((i+1)/s.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+document.getElementById('prev').onclick=function(){go(i-1)};document.getElementById('next').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){var k=e.key;if(k=='ArrowRight'||k=='ArrowDown'||k=='PageDown'||k==' '&&!e.shiftKey||k=='Enter'){e.preventDefault();go(i+1)}else if(k=='ArrowLeft'||k=='ArrowUp'||k=='PageUp'||k==' '&&e.shiftKey){e.preventDefault();go(i-1)}else if(k=='Home'){go(0)}else if(k=='End'){go(s.length-1)}});
+var x=null;document.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60)go(i+(d<0?1:-1));x=null});
+go((parseInt(location.hash.slice(1))||1)-1)})();
+</script></body></html>
