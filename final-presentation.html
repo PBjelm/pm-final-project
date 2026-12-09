@@ -74,7 +74,21 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 #bar,#nav,#vo{display:none}#deck{position:static}
 .slide{position:relative;opacity:1;visibility:visible;transform:none;overflow:visible;height:100vh;break-after:page;page-break-after:always;padding:5vh 6vw}
 .inner{min-height:0;height:100%}}
-</style></head><body>
+</style><style>@media print{
+@page{size:1280px 720px;margin:0}
+html,body{width:1280px}
+.slide{height:720px!important;width:1280px;overflow:hidden!important;padding:36px 80px 36px!important;break-inside:avoid}
+.inner{height:100%;gap:16px!important}
+.g2{grid-template-columns:repeat(2,1fr)!important}.g3{grid-template-columns:repeat(3,1fr)!important}.g4{grid-template-columns:repeat(4,1fr)!important}
+.mods,.rule,.tl{grid-template-columns:repeat(3,1fr)!important}.steps{grid-template-columns:repeat(5,1fr)!important}
+.kan{grid-template-columns:repeat(4,minmax(0,1fr))!important}.vs{grid-template-columns:1fr 1fr!important}
+h2{font-size:56px!important}.hero h1{font-size:150px!important}
+.kick{font-size:13px!important}.card{padding:18px 22px!important}.card p,.card li{font-size:19px!important}.card .lb{font-size:12px!important}
+.g4 .num{font-size:50px!important}.cap{font-size:16px!important}.sub{font-size:22px!important}
+.step{font-size:16px!important;padding:14px!important}.mod span{font-size:21px!important}
+.quote{font-size:46px!important}.it{font-size:14px!important}
+table{font-size:17px!important}.foot{font-size:14px!important}
+}</style></head><body>
 <div id="deck">
 
 <section data-say="StreamLine, by Petter Bjelm. Product Management Foundations, final project. Next." class="slide t-navy"><div class="inner hero">
@@ -118,6 +132,8 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><p>For film lovers who no longer trust us to pick, Spotlight offers a small weekly selection from named curators, right on the home screen. It has to launch now, because every month these viewers spend finding films elsewhere makes that habit harder to win back.</p></div>
 </div></section>
 
+<section data-say="The persona: a paying subscriber who sets aside evenings to watch with StreamLine, closest to Casual Browsers, 37% of the base. Their goal is to find something worth watching quickly so the evening feels well spent. Their friction: they scroll repeating rows and leave without playing anything. Next." class="slide t-white"><div class="inner"><span class="kick">Module 2 &middot; Persona</span><h2>A subscriber who sets aside <em>evenings to watch.</em></h2><div class="grid g3"><div class="card"><div class="lb">Role</div><p>A paying subscriber who sets aside evenings to watch with StreamLine (closest to Casual Browsers, 37% of base).</p></div><div class="card"><div class="lb">Goal</div><p>Find something worth watching quickly so the evening feels well spent.</p></div><div class="card"><div class="lb">Friction</div><p>Scrolls repeating rows and leaves without playing anything.</p></div></div></div></section>
+<section data-say="External tools. YouTube or DVDs. A curated competitor service that hand-picks films. Letterboxd and Reddit are not supported by the research data. Next." class="slide t-yellow"><div class="inner"><span class="kick">Module 2 &middot; External tools</span><h2>Where viewers go <em>instead.</em></h2><div class="grid g3"><div class="card"><div class="lb">YouTube or DVDs</div><p>(UXR-08, UXR-01)</p></div><div class="card"><div class="lb">Curated competitor</div><p>A curated competitor service that hand-picks films (UXR-04).</p></div><div class="card"><div class="lb">Letterboxd and Reddit</div><p>Not supported by the research data.</p></div></div></div></section>
 <section data-say="Five steps. Open StreamLine on an evening set aside for watching. Scroll rows that repeat the same titles. Find no reason to pick one title now. Close the app without playing anything, or rewatch a familiar title. Then watch something on YouTube or a DVD, or, over time, move to a curated competitor. Tom said: the quality of my evenings went down. 7 of 12 inputs show discovery fatigue. Next." class="slide t-navy"><div class="inner">
 <span class="kick">Module 2 &middot; Journey map</span>
 <h2>Five steps from open to <em>leave.</em></h2>
@@ -133,7 +149,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><div class="lb">Synthesis</div><p>7 of 12 inputs show discovery fatigue.</p></div>
 </div></div></section>
 
-<section data-say="Only 29% of homepage visitors start playing, so 59% of browsers never do. Search-to-play fell from 41% to 34%, and 30 plus minute sessions fell from 19% to 11%. Spotlight cohorts retain 74 to 79% at Month 1, versus 63 to 68% for full-library cohorts. Casual Browsers' churn fell 14 points when exposed to Spotlight. Next." class="slide t-blue"><div class="inner">
+<section data-say="Only 29% of homepage visitors start playing, so 59% of browsers never do. Search-to-play fell from 41% to 34%, and 30 plus minute sessions fell from 19% to 11%. Spotlight cohorts retain 74 to 79% at Month 1, versus 63 to 68% for full-library cohorts. Casual Browsers' churn fell 14 points when exposed to Spotlight. The data partly confirms the friction: the steepest loss is after play starts, 29% to 11% reaching 30 plus minutes. It shows where viewers drop off, not why. Next." class="slide t-blue"><div class="inner">
 <span class="kick">Module 3 &middot; Funnel data</span>
 <h2>Most visitors <em>never start playing.</em></h2>
 <div class="grid g4">
@@ -142,7 +158,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <div class="card"><div class="num">19<small>%</small>&rarr;11<small>%</small></div><div class="cap">30+ minute sessions fell</div></div>
 <div class="card"><div class="num">74&ndash;79<small>%</small></div><div class="cap">Spotlight cohorts retain at Month 1 vs 63 to 68% for full-library cohorts</div></div>
 </div>
-<p class="sub">Casual Browsers' churn fell 14 points when exposed to Spotlight.</p>
+<p class="sub">Casual Browsers' churn fell 14 points when exposed to Spotlight.</p><p class="sub">Partly confirms. The steepest loss is after play starts (29% -&gt; 11% reaching 30+ minutes), so the problem is not only choosing but also whether the choice satisfies. The data shows where viewers drop off, not why, so I still rely on the interviews for the cause.</p>
 </div></section>
 
 <section data-say="We believe that a curated Spotlight selection for Casual Browsers will lift play starts by 20%, from 29% to 35%, within 8 weeks, while protecting Power User retention and search-to-play. The north-star is Month 1 retention, plus 5 points versus holdout. Guardrail: Power Users stay at 4.8x sessions per week, and search-to-play stays at 34% or above. The decision window is 8 weeks. Next." class="slide t-yellow"><div class="inner">
@@ -171,6 +187,7 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <p class="sub">A1 replaces the repeating rows (UXR-02, BUG-1091) on the home screen and goes straight at play starts.</p>
 </div></section>
 
+<section data-say="Why six features are cut. A4: mood fits the research, but a step at login could hurt play starts and the guardrail. A5: needs a taste model, and the retention lift so far came from human curation, not personalization. A7: nothing in the interviews asks for following curators. A8: off the persona's core friction and too big for the sprint. A9: the opposite of the persona, and adds more choices. A10: doesn't touch choosing. Next." class="slide t-navy"><div class="inner"><span class="kick">Module 4 &middot; Cut List</span><h2>Why six features <em>are cut.</em></h2><div class="grid g3" style="--ac:#ff8a8a"><div class="card"><div class="lb">3 &middot; 3 &middot; Time Sinker</div><p><b>A4 Mood-Based Entry Point</b></p><div class="cap">Mood fits the research (UXR-07, UXR-09), but a step at login could hurt play starts and the guardrail.</div></div><div class="card"><div class="lb">3 &middot; 5 &middot; Time Sinker</div><p><b>A5 Personalized Spotlight Queue</b></p><div class="cap">Needs a taste model, and the retention lift so far came from human curation, not personalization.</div></div><div class="card"><div class="lb">2 &middot; 3 &middot; Time Sinker</div><p><b>A7 Curator Profiles</b></p><div class="cap">Builds authority, but nothing in the interviews asks for following curators.</div></div><div class="card"><div class="lb">1 &middot; 5 &middot; Time Sinker</div><p><b>A8 Watch Party (Spotlight)</b></p><div class="cap">Social viewing is off the persona's core friction and too big for the sprint.</div></div><div class="card"><div class="lb">2 &middot; 3 &middot; Time Sinker</div><p><b>A9 Advanced Filter Engine</b></p><div class="cap">Helps people who know what they want, the opposite of your persona, and adds more choices.</div></div><div class="card"><div class="lb">1 &middot; 4 &middot; Time Sinker</div><p><b>A10 Offline Download (Spotlight)</b></p><div class="cap">Doesn't touch choosing and needs platform work on every device.</div></div></div></div></section>
 <section data-say="An A/B test. Control is the current Home screen. The variant adds the Spotlight rail as the first row, with 10 to 12 hand-picked titles and one-tap play. Baseline is 29%. Minimum detectable effect is plus 3 points. About 3,700 visits per arm. 14 days, split 50/50, randomised by user. Next." class="slide t-blue"><div class="inner">
 <span class="kick">Module 5 &middot; Experimentation plan</span>
 <h2>A/B test: Spotlight rail vs. <em>current Home.</em></h2>
@@ -196,9 +213,9 @@ html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-co
 <p class="foot">Guardrail: Power Users' sessions/week stay at 4.8x (investigate if it drops by more than 0.2); search-to-play &gt;= 34%.</p>
 </div></section>
 
-<section data-say="The goal is engagement, a release with light go-to-market. The target audience is Casual Browsers, 37% of the base. Launch tier M, targeted. No paid spend. Channel one, the in-app Spotlight rail. Channel two, one email or push saying tonight's picks, chosen by people. Channel three, release notes and a short editorial post. Next." class="slide t-navy"><div class="inner">
+<section data-say="The goal is engagement, a release with light go-to-market. The audience already pays, so awareness and conversion don't apply; visits don't turn into plays. The target audience is Casual Browsers, 37% of the base. Launch tier M, targeted. No paid spend. Channel one, the in-app Spotlight rail. Channel two, one email or push saying tonight's picks, chosen by people. Channel three, release notes and a short editorial post. Next." class="slide t-navy"><div class="inner">
 <span class="kick">Module 6 &middot; GTM launch plan</span>
-<h2>Goal: <em>Engagement.</em> A release with light go-to-market.</h2>
+<h2>Goal: <em>Engagement.</em> A release with light go-to-market.</h2><p class="sub">The audience already pays, so awareness and conversion don't apply. The problem is that visits don't turn into plays (59% of browsers never play), and the feature's metric is play starts.</p>
 <div class="grid g3">
 <div class="card"><div class="lb">Target audience</div><p>Casual Browsers (37% of the base). Power Users (4.8x sessions/week) are excluded and protected by the guardrail.</p></div>
 <div class="card"><div class="lb">Launch tier</div><p>M (targeted). No paid channel, because the audience is existing subscribers.</p></div>
